@@ -1,0 +1,2899 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>互联网大厂算法面试复习总表</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2b38;
+      --muted: #607080;
+      --accent: #c56a2d;
+      --teal: #2e6f6d;
+      --line: #d9ccb7;
+      --shadow: 0 18px 45px rgba(39, 53, 66, 0.12);
+      --code-bg: #18212b;
+      --code-ink: #e9edf1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(197, 106, 45, 0.12), transparent 28%),
+        radial-gradient(circle at 100% 0%, rgba(46, 111, 109, 0.1), transparent 22%),
+        linear-gradient(180deg, #f3ebdf 0%, var(--bg) 42%, #efe5d5 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    code, pre { font-family: "Cascadia Code", "Consolas", "SFMono-Regular", monospace; }
+    .shell { max-width: 1400px; margin: 0 auto; padding: 28px; }
+    .hero {
+      background: linear-gradient(140deg, rgba(255, 253, 248, 0.92), rgba(244, 236, 223, 0.95));
+      border: 1px solid rgba(201, 167, 135, 0.45);
+      box-shadow: var(--shadow);
+      border-radius: 32px;
+      padding: 34px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(197, 106, 45, 0.12);
+      color: var(--accent);
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+    .hero p { margin: 10px 0 0; max-width: 850px; color: #42505e; font-size: 1.05rem; }
+    .stats {
+      margin-top: 26px;
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+    .stat {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(217, 204, 183, 0.82);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .stat strong { display: block; font-size: 2rem; line-height: 1; color: var(--teal); }
+    .stat span { color: var(--muted); font-size: 0.92rem; }
+    .layout {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+      margin-top: 24px;
+    }
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: rgba(255, 253, 248, 0.9);
+      border: 1px solid rgba(217, 204, 183, 0.9);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .sidebar h2, .content h2 { margin: 0 0 12px; font-size: 1.1rem; }
+    .sidebar nav {
+      display: grid;
+      gap: 8px;
+      max-height: 72vh;
+      overflow: auto;
+      padding-right: 4px;
+    }
+    .sidebar nav a {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.68);
+      border-radius: 14px;
+      color: #334150;
+    }
+    .sidebar nav span {
+      display: inline-grid;
+      place-items: center;
+      min-width: 36px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(46, 111, 109, 0.1);
+      color: var(--teal);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .content { display: grid; gap: 20px; }
+    .panel {
+      background: rgba(255, 253, 248, 0.95);
+      border: 1px solid rgba(217, 204, 183, 0.95);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .guide-list, .bonus-list, .source-list, .oj-tip-list { margin: 0; padding-left: 20px; }
+    .guide-list li, .bonus-list li, .oj-tip-list li { margin: 10px 0; }
+    .phase-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    }
+    .phase {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(250, 243, 233, 0.95));
+      border: 1px solid rgba(217, 204, 183, 0.78);
+    }
+    .phase h3 { margin: 0 0 8px; font-size: 1rem; }
+    .phase p { margin: 0 0 10px; color: var(--muted); }
+    .phase strong { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.96rem; }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(217, 204, 183, 0.75);
+      vertical-align: top;
+    }
+    th { color: var(--teal); font-weight: 700; }
+    .tools-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    }
+    .oj-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    }
+    .oj-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(250, 243, 233, 0.95));
+      border: 1px solid rgba(217, 204, 183, 0.78);
+    }
+    .oj-head {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .oj-no {
+      display: inline-grid;
+      place-items: center;
+      min-width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(197, 106, 45, 0.14);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .oj-card h3 {
+      margin: 0;
+      font-size: 1.02rem;
+    }
+    .oj-pattern {
+      margin: 2px 0 0;
+      color: var(--teal);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .oj-tip {
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .oj-card pre {
+      border-radius: 16px;
+      background: var(--code-bg);
+      margin-top: 10px;
+    }
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .search {
+      flex: 1;
+      min-width: 240px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(201, 167, 135, 0.65);
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .button {
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(201, 167, 135, 0.65);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .button.active { border-color: rgba(46, 111, 109, 0.6); background: rgba(46, 111, 109, 0.12); }
+    .topic-card {
+      border: 1px solid rgba(217, 204, 183, 0.9);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(249, 243, 232, 0.96));
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .topic-card summary { list-style: none; cursor: pointer; padding: 22px 22px 18px; }
+    .topic-card summary::-webkit-details-marker { display: none; }
+    .summary-main { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .summary-main h3 { margin: 0; font-size: 1.3rem; }
+    .topic-card summary p { margin: 10px 0 0; color: #4d5c6b; }
+    .badge {
+      display: inline-grid;
+      place-items: center;
+      min-width: 48px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(197, 106, 45, 0.14);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+    .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .tag {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(46, 111, 109, 0.09);
+      color: var(--teal);
+      font-size: 0.84rem;
+    }
+    .card-content { padding: 0 22px 22px; }
+    .info-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .info-grid section {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(217, 204, 183, 0.7);
+    }
+    .info-grid h4 { margin: 0 0 10px; font-size: 0.98rem; color: var(--teal); }
+    .info-grid ul { margin: 0; padding-left: 18px; }
+    .info-grid li { margin: 8px 0; }
+    .problem-list { list-style: none; padding: 0; }
+    .problem-list li {
+      margin: 10px 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(246, 241, 232, 0.92);
+    }
+    .problem-id { display: inline-block; min-width: 40px; color: var(--accent); }
+    .level { margin-left: 8px; color: var(--teal); font-weight: 700; font-size: 0.85rem; }
+    .focus { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .code-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      margin-top: 16px;
+    }
+    .code-col {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(24, 33, 43, 0.18);
+      background: var(--code-bg);
+    }
+    .code-col h4 {
+      margin: 0;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffd9c0;
+      font-size: 0.95rem;
+    }
+    pre {
+      margin: 0;
+      padding: 16px;
+      overflow: auto;
+      color: var(--code-ink);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .source-list { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0; }
+    .source-list li {
+      display: grid;
+      gap: 4px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(217, 204, 183, 0.8);
+    }
+    .source-list a { font-weight: 700; color: var(--teal); text-decoration: none; }
+    .source-list span, .footer-note { color: var(--muted); font-size: 0.92rem; }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+    }
+    @media (max-width: 640px) {
+      .shell { padding: 16px; }
+      .hero, .panel { padding: 18px; }
+      .topic-card summary { padding: 18px 18px 14px; }
+      .card-content { padding: 0 18px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <span class="eyebrow">Interview Review Kit</span>
+      <h1>互联网大厂算法面试复习总表</h1>
+      <p>面向 Python + C++ / STL 的一站式复习资料：题型、模板、识别信号、例题与高频数据结构。</p>
+      <div class="stats">
+        <div class="stat"><strong>24</strong><span>主题卡片</span></div>
+        <div class="stat"><strong>107</strong><span>代表题目</span></div>
+        <div class="stat"><strong>12</strong><span>P0 必会主题</span></div>
+        <div class="stat"><strong>9</strong><span>P1 高频进阶</span></div>
+        <div class="stat"><strong>3</strong><span>P2 加分主题</span></div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <h2>快速导航</h2>
+        <nav><a href='#oj-io'><span>OJ</span>输入输出模板</a>
+<a href='#sorting'><span>P0</span>排序、分治与快速选择</a>
+<a href='#binary-search'><span>P0</span>二分查找与答案二分</a>
+<a href='#two-pointers-window'><span>P0</span>双指针与滑动窗口</a>
+<a href='#prefix-sum'><span>P0</span>前缀和、差分与扫描线</a>
+<a href='#hash-table'><span>P0</span>哈希表与频次统计</a>
+<a href='#stack-queue'><span>P0</span>栈、队列、单调栈与单调队列</a>
+<a href='#heap'><span>P0</span>堆、Top K 与双堆</a>
+<a href='#linked-list'><span>P0</span>链表基础与经典操作</a>
+<a href='#tree-traversal'><span>P0</span>二叉树遍历、递归与层序遍历</a>
+<a href='#bst-red-black'><span>P1</span>BST、平衡树与红黑树</a>
+<a href='#trie'><span>P1</span>Trie、字典树与 XOR Trie</a>
+<a href='#backtracking'><span>P0</span>回溯、DFS 与分治搜索</a>
+<a href='#greedy-interval'><span>P1</span>贪心与区间问题</a>
+<a href='#graph-traversal'><span>P0</span>图遍历：DFS、BFS 与网格图</a>
+<a href='#topo'><span>P1</span>拓扑排序与 DAG</a>
+<a href='#union-find'><span>P1</span>并查集、连通块与最小生成树</a>
+<a href='#shortest-path'><span>P1</span>最短路：Dijkstra、0-1 BFS、Bellman-Ford、Floyd</a>
+<a href='#tree-advanced'><span>P2</span>树上算法：LCA、直径、二叉提升与树形 DP</a>
+<a href='#dp-basic'><span>P0</span>动态规划入门：线性 DP 与网格 DP</a>
+<a href='#dp-advanced'><span>P1</span>背包、LIS、字符串 DP、区间 DP 与数位 DP</a>
+<a href='#fenwick-segtree'><span>P2</span>Fenwick 树、线段树与懒标记</a>
+<a href='#string-algorithms'><span>P2</span>字符串算法：KMP、Z、滚动哈希与 Manacher</a>
+<a href='#bit-math'><span>P1</span>位运算、组合枚举与数学基础</a>
+<a href='#design-ds'><span>P1</span>设计题数据结构：LRU、LFU、Min Stack、RandomizedSet</a></nav>
+      </aside>
+
+      <main class="content">
+        <section class="panel">
+          <h2>怎么用这份资料</h2>
+          <ul class="guide-list">
+            <li>先从 P0 主题开始：数组、排序、二分、哈希、栈队列、树、图、DP。</li><li>每个主题先看“识别信号”，再抄一遍模板，最后刷 2 到 4 道例题。</li><li>Python 重点熟悉 list / dict / set / deque / heapq / bisect；C++ 重点熟悉 vector / string / unordered_map / map / set / priority_queue。</li><li>如果时间紧，只保留 P0 + P1；如果时间够，再补 P2 的红黑树、线段树、数位 DP、KMP/哈希等进阶内容。</li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2>推荐复习节奏</h2>
+          <div class="phase-grid"><article class='phase'><h3>第 1 轮：找回手感</h3><p>排序、二分、双指针、滑动窗口、哈希、栈队列、链表</p><strong>把 P0 模板写到不看资料也能默写。</strong></article>
+<article class='phase'><h3>第 2 轮：补核心中级题</h3><p>树、图遍历、拓扑排序、并查集、最短路、基础 DP</p><strong>看到题能先判断属于哪种模式。</strong></article>
+<article class='phase'><h3>第 3 轮：冲击中高频难点</h3><p>背包、LIS、树形 DP、Trie、堆、设计题、字符串算法</p><strong>能解释复杂度、边界和为什么这样设计。</strong></article>
+<article class='phase'><h3>第 4 轮：模拟面试</h3><p>口述思路、手写代码、跑样例、分析复杂度、补测试用例</p><strong>把“会做”升级成“能在白板/在线编译器里稳定写对”。</strong></article></div>
+        </section>
+
+        <section class="panel">
+          <h2>复杂度速查</h2>
+          <table>
+            <thead><tr><th>结构 / 算法</th><th>查询</th><th>修改</th><th>备注</th></tr></thead>
+            <tbody><tr><td>数组 / vector 随机访问</td><td>O(1)</td><td>O(1)</td><td>插入中间是 O(n)</td></tr>
+<tr><td>链表已知节点插删</td><td>O(1)</td><td>O(1)</td><td>但查找仍是 O(n)</td></tr>
+<tr><td>哈希表 dict / unordered_map</td><td>均摊 O(1)</td><td>均摊 O(1)</td><td>最坏会退化</td></tr>
+<tr><td>平衡树 map / set</td><td>O(log n)</td><td>O(log n)</td><td>有序、支持前驱后继</td></tr>
+<tr><td>堆 heapq / priority_queue</td><td>top O(1)</td><td>push/pop O(log n)</td><td>适合 Top K</td></tr>
+<tr><td>队列 / deque 两端</td><td>O(1)</td><td>O(1)</td><td>滑动窗口常用</td></tr>
+<tr><td>并查集</td><td>近似 O(1)</td><td>近似 O(1)</td><td>路径压缩 + 按秩合并</td></tr>
+<tr><td>线段树</td><td>O(log n)</td><td>O(log n)</td><td>区间查询 / 区间修改</td></tr>
+<tr><td>二分查找</td><td>O(log n)</td><td>-</td><td>前提通常是单调性</td></tr>
+<tr><td>图 DFS / BFS</td><td>O(V + E)</td><td>-</td><td>邻接表比邻接矩阵更常用</td></tr></tbody>
+          </table>
+        </section>
+
+        <section class="panel">
+          <h2>语言与库速查</h2>
+          <div class="tools-grid">
+            <div>
+              <h3>Python</h3>
+              <table>
+                <thead><tr><th>工具</th><th>用途</th><th>提醒</th></tr></thead>
+                <tbody><tr><td><code>list</code></td><td>动态数组 / 栈</td><td>append、pop、索引访问；头部插入删除慢</td></tr>
+<tr><td><code>dict</code></td><td>哈希表</td><td>默认最常用；频次统计、去重、映射</td></tr>
+<tr><td><code>set</code></td><td>哈希集合</td><td>判重、集合运算</td></tr>
+<tr><td><code>collections.deque</code></td><td>双端队列</td><td>BFS、单调队列、0-1 BFS</td></tr>
+<tr><td><code>heapq</code></td><td>最小堆</td><td>Top K、流式中位数；最大堆通常存负数</td></tr>
+<tr><td><code>bisect</code></td><td>二分工具</td><td>bisect_left / bisect_right</td></tr>
+<tr><td><code>collections.Counter</code></td><td>计数器</td><td>字符频次、Top K 频率</td></tr>
+<tr><td><code>itertools.accumulate</code></td><td>前缀和</td><td>也可以自己手写前缀和数组</td></tr>
+<tr><td><code>functools.lru_cache</code></td><td>记忆化搜索</td><td>DFS + DP 很实用</td></tr></tbody>
+              </table>
+            </div>
+            <div>
+              <h3>C++ / STL</h3>
+              <table>
+                <thead><tr><th>工具</th><th>用途</th><th>提醒</th></tr></thead>
+                <tbody><tr><td><code>vector</code></td><td>动态数组</td><td>面试必会；随机访问 O(1)</td></tr>
+<tr><td><code>string</code></td><td>字符串</td><td>substr / find / compare 常见</td></tr>
+<tr><td><code>deque</code></td><td>双端队列</td><td>头尾都快；窗口问题常用</td></tr>
+<tr><td><code>queue / stack</code></td><td>队列 / 栈</td><td>BFS、括号、递归改迭代</td></tr>
+<tr><td><code>priority_queue</code></td><td>堆</td><td>默认大根堆；小根堆写 greater&lt;int&gt;</td></tr>
+<tr><td><code>unordered_map / unordered_set</code></td><td>哈希</td><td>均摊 O(1)，大多数题首选</td></tr>
+<tr><td><code>map / set / multiset</code></td><td>有序平衡树</td><td>通常是红黑树实现，支持 O(log n) 有序操作</td></tr>
+<tr><td><code>sort / lower_bound / upper_bound</code></td><td>算法库</td><td>排序、二分、去重、区间边界</td></tr>
+<tr><td><code>nth_element</code></td><td>快速选择</td><td>第 k 小 / 第 k 大 很好用</td></tr>
+<tr><td><code>accumulate / gcd / lcm</code></td><td>数值工具</td><td>前缀、统计、数学题</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="oj-io">
+          <h2>OJ 输入输出速查</h2>
+          <ul class="oj-tip-list"><li>先写 `import sys` 和 `input = sys.stdin.readline`，大多数 OJ 都够用。</li><li>读到文件末尾时，用 `for line in sys.stdin:`。</li><li>题目给了 `t` 组数据，就先读 `t = int(input())`，然后循环 `t` 次。</li><li>字符串里可能有空格，这时不要 `split()`，而要 `input().rstrip(&quot;\n&quot;)`。</li><li>输出数组时最常见写法是 `print(*ans)`。</li><li>倒置字符串直接用 `s[::-1]`。</li><li>格式化小数常用 `f&quot;{x:.3f}&quot;`，补前导零常用 `f&quot;{n:09d}&quot;`。</li><li>SPJ 题通常更看结果是否满足条件，不一定要求唯一答案。</li></ul>
+          <p class="footer-note">这一部分适合牛客、ACM/OJ、笔试在线编程签到题。核心是先识别输入模式，再套模板。</p>
+        </section>
+
+        <section class="panel">
+          <h2>OJ 输入输出 18 模板</h2>
+          <div class="oj-grid">
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">1</span>
+    <div>
+      <h3>只有输出</h3>
+      <p class="oj-pattern">固定输出</p>
+    </div>
+  </div>
+  <p>不读输入，直接输出指定字符串。</p>
+  <p class="oj-tip"><strong>提醒：</strong>题面可能把字符一行一行拆开展示，但本质仍然是输出完整结果。</p>
+  <pre><code>print(&quot;Hello Nowcoder!&quot;)</code></pre>
+</article>
+
+
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">2</span>
+    <div>
+      <h3>单组 A+B</h3>
+      <p class="oj-pattern">单组整数输入</p>
+    </div>
+  </div>
+  <p>最基础的两个整数读入与输出。</p>
+  <p class="oj-tip"><strong>提醒：</strong>记住 `map(int, input().split())` 这一行。</p>
+  <pre><code>import sys
+input = sys.stdin.readline
+
+a, b = map(int, input().split())
+print(a + b)</code></pre>
+</article>
+
+
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">3</span>
+    <div>
+      <h3>多组 A+B，EOF 形式</h3>
+      <p class="oj-pattern">读到文件末尾</p>
+    </div>
+  </div>
+  <p>OJ 输入最常见模板之一。</p>
+  <p class="oj-tip"><strong>提醒：</strong>你刚才写的就是这个模板，完全正确。</p>
+  <pre><code>import sys
+
+for line in sys.stdin:
+    a, b = map(int, line.split())
+    print(a + b)</code></pre>
+</article>
+
+
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">4</span>
+    <div>
+      <h3>多组 A+B，T 组形式</h3>
+      <p class="oj-pattern">先给组数</p>
+    </div>
+  </div>
+  <p>先读一行 `t`，然后循环处理每组输入。</p>
+  <p class="oj-tip"><strong>提醒：</strong>大多数笔试题都是这种模式。</p>
+  <pre><code>import sys
+input = sys.stdin.readline
+
+t = int(input())
+for _ in range(t):
+    a, b = map(int, input().split())
+    print(a + b)</code></pre>
+</article>
+
+
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">5</span>
+    <div>
+      <h3>多组 A+B，0 0 结束</h3>
+      <p class="oj-pattern">哨兵结束</p>
+    </div>
+  </div>
+  <p>不是 EOF，而是用特殊输入表示结束。</p>
+  <p class="oj-tip"><strong>提醒：</strong>记得先判断结束条件，再输出。</p>
+  <pre><code>import sys
+input = sys.stdin.readline
+
+while True:
+    a, b = map(int, input().split())
+    if a == 0 and b == 0:
+        break
+    print(a + b)</code></pre>
+</article>
+
+
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">6</span>
+    <div>
+      <h3>单组一维数组求和</h3>
+      <p class="oj-pattern">长度 + 一维数组</p>
+    </div>
+  </div>
+  <p>先读 `n`，再读第二行数组。</p>
+  <p class="oj-tip"><strong>提醒：</strong>大多数 OJ 会保证第二行元素个数就是 `n`。</p>
+  <pre><code>import sys
+input = sys.stdin.readline
+
+n = int(input())
+arr = list(map(int, input().split()))
+print(sum(arr))</code></pre>
+</article>
+
+
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">7</span>
+    <div>
+      <h3>多组一维数组，T 组形式</h3>
+      <p class="oj-pattern">T 组 + 数组</p>
+    </div>
+  </div>
+  <p>每组先给数组长度，再给数组内容。</p>
+  <p class="oj-tip"><strong>提醒：</strong>注意总数据量约束通常会写成 `sum n &lt;= ...`。</p>
+  <pre><code>import sys
+input = sys.stdin.readline
+
+t = int(input())
+for _ in range(t):
+    n = int(input())
+    arr = list(map(int, input().split()))
+    print(sum(arr))</code></pre>
+</article>
+
+
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">8</span>
+    <div>
+      <h3>单组二维数组求和</h3>
+      <p class="oj-pattern">n 行 m 列</p>
+    </div>
+  </div>
+  <p>二维数组题不一定真的要存下来，边读边累加更省空间。</p>
+  <p class="oj-tip"><strong>提醒：</strong>如果只求和、最值、计数，通常没必要完整存矩阵。</p>
+  <pre><code>import sys
+input = sys.stdin.readline
+
+n, m = map(int, input().split())
+ans = 0
+for _ in range(n):
+    ans += sum(map(int, input().split()))
+print(ans)</code></pre>
+</article>
+
+
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">9</span>
+    <div>
+      <h3>多组二维数组，T 组形式</h3>
+      <p class="oj-pattern">T 组 + 二维数组</p>
+    </div>
+  </div>
+  <p>二维矩阵版本的多测输入。</p>
+  <p class="oj-tip"><strong>提醒：</strong>这类题重点不是算法，而是别把循环层数写乱。</p>
+  <pre><code>import sys
+input = sys.stdin.readline
+
+t = int(input())
+for _ in range(t):
+    n, m = map(int, input().split())
+    ans = 0
+    for _ in range(n):
+        ans += sum(map(int, input().split()))
+    print(ans)</code></pre>
+</article>
+
+
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">10</span>
+    <div>
+      <h3>单组字符串倒置</h3>
+      <p class="oj-pattern">长度 + 字符串</p>
+    </div>
+  </div>
+  <p>最常见字符串输入输出模板。</p>
+  <p class="oj-tip"><strong>提醒：</strong>很多题给了 `n`，但 Python 里其实不一定非要用它。</p>
+  <pre><code>import sys
+input = sys.stdin.readline
+
+n = int(input())
+s = input().strip()
+print(s[::-1])</code></pre>
+</article>
+
+
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">11</span>
+    <div>
+      <h3>多组字符串倒置，T 组形式</h3>
+      <p class="oj-pattern">T 组 + 字符串</p>
+    </div>
+  </div>
+  <p>和第 10 题完全同模版，只是外面多一层循环。</p>
+  <p class="oj-tip"><strong>提醒：</strong>这类题面试时重点是别犯低级输入错误。</p>
+  <pre><code>import sys
+input = sys.stdin.readline
+
+t = int(input())
+for _ in range(t):
+    n = int(input())
+    s = input().strip()
+    print(s[::-1])</code></pre>
+</article>
+
+
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">12</span>
+    <div>
+      <h3>单组二维字符数组，行列都倒置</h3>
+      <p class="oj-pattern">字符矩阵</p>
+    </div>
+  </div>
+  <p>行倒序 + 每行字符倒序。</p>
+  <p class="oj-tip"><strong>提醒：</strong>如果题目只要求输出结果，不一定要转成二维列表。</p>
+  <pre><code>import sys
+input = sys.stdin.readline
+
+n, m = map(int, input().split())
+rows = [input().strip() for _ in range(n)]
+for row in rows[::-1]:
+    print(row[::-1])</code></pre>
+</article>
+
+
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">13</span>
+    <div>
+      <h3>多组带空格字符串，去空格后倒置</h3>
+      <p class="oj-pattern">字符串包含空格</p>
+    </div>
+  </div>
+  <p>这一类题最容易因为错误使用 `split()` 而丢空格。</p>
+  <p class="oj-tip"><strong>提醒：</strong>一定要用 `rstrip(&quot;\n&quot;)` 保留正文中的空格。</p>
+  <pre><code>import sys
+input = sys.stdin.readline
+
+t = int(input())
+for _ in range(t):
+    n = int(input())
+    s = input().rstrip(&quot;\n&quot;)
+    print(s.replace(&quot; &quot;, &quot;&quot;)[::-1])</code></pre>
+</article>
+
+
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">14</span>
+    <div>
+      <h3>保留 3 位小数</h3>
+      <p class="oj-pattern">格式化输出</p>
+    </div>
+  </div>
+  <p>小数保留位数是 OJ 的经典格式题。</p>
+  <p class="oj-tip"><strong>提醒：</strong>Python 最稳的写法就是 f-string。</p>
+  <pre><code>import sys
+input = sys.stdin.readline
+
+x = float(input())
+print(f&quot;{x:.3f}&quot;)</code></pre>
+</article>
+
+
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">15</span>
+    <div>
+      <h3>补前导零到 9 位</h3>
+      <p class="oj-pattern">整数格式化</p>
+    </div>
+  </div>
+  <p>字符串格式化题，常见于签到或基础 IO 练习。</p>
+  <p class="oj-tip"><strong>提醒：</strong>记住 `:09d` 表示不够 9 位前面补 0。</p>
+  <pre><code>import sys
+input = sys.stdin.readline
+
+n = int(input())
+print(f&quot;{n:09d}&quot;)</code></pre>
+</article>
+
+
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">16</span>
+    <div>
+      <h3>YES / NO 判断</h3>
+      <p class="oj-pattern">SPJ 大小写宽松</p>
+    </div>
+  </div>
+  <p>奇偶判断 + 特殊判题。</p>
+  <p class="oj-tip"><strong>提醒：</strong>SPJ 常允许 `Yes`、`YES`、`yes` 等不同大小写。</p>
+  <pre><code>import sys
+input = sys.stdin.readline
+
+n = int(input())
+print(&quot;YES&quot; if n % 2 else &quot;NO&quot;)</code></pre>
+</article>
+
+
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">17</span>
+    <div>
+      <h3>浮点误差判定</h3>
+      <p class="oj-pattern">SPJ 浮点数</p>
+    </div>
+  </div>
+  <p>结果误差在允许范围内即可通过，不要求和样例完全一致。</p>
+  <p class="oj-tip"><strong>提醒：</strong>这类题通常不需要刻意卡格式，直接输出数值即可。</p>
+  <pre><code>import sys
+import math
+input = sys.stdin.readline
+
+r = int(input())
+print(math.pi * r * r)</code></pre>
+</article>
+
+
+<article class="oj-card">
+  <div class="oj-head">
+    <span class="oj-no">18</span>
+    <div>
+      <h3>构造数组，元素和为 m</h3>
+      <p class="oj-pattern">SPJ 构造题</p>
+    </div>
+  </div>
+  <p>答案不唯一，只要满足条件就能过。</p>
+  <p class="oj-tip"><strong>提醒：</strong>最简单构造是前 `n-1` 个都放 1，最后一个补足总和。</p>
+  <pre><code>import sys
+input = sys.stdin.readline
+
+n, m = map(int, input().split())
+ans = [1] * (n - 1) + [m - (n - 1)]
+print(*ans)</code></pre>
+</article>
+</div>
+        </section>
+
+        <section class="panel">
+          <h2>主题搜索</h2>
+          <div class="filters">
+            <input id="search" class="search" type="search" placeholder="搜索算法名、关键词、例题号、例题标题，按 / 可快速聚焦">
+            <button class="button active" data-filter="ALL">全部</button>
+            <button class="button" data-filter="P0">P0</button>
+            <button class="button" data-filter="P1">P1</button>
+            <button class="button" data-filter="P2">P2</button>
+            <button class="button" id="open-all">展开全部</button>
+            <button class="button" id="close-all">收起全部</button>
+          </div>
+          <p class="footer-note">搜索范围覆盖：主题名、关键词、识别信号、LeetCode 题号与标题。</p>
+        </section>
+
+        
+<details class="topic-card" id="sorting" data-priority="P0" data-search="排序、分治与快速选择 所有题目的基础。你要会复杂度、稳定性、原地与非原地排序，以及 partition 思想。 排序 快排 归并 partition quickselect 稳定性 题目直接要求排序、找第 k 大 / 第 k 小、统计逆序对。 需要先排序再双指针、贪心或合并区间。 面试官让你手写快排 / 归并排序。 912 sort an array 快排 / 归并 / 堆排模板 215 kth largest element in an array 快速选择 / 堆 56 merge intervals 排序后线性扫描 493 reverse pairs 归并排序统计答案">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P0</span>
+      <h3>排序、分治与快速选择</h3>
+    </div>
+    <p>所有题目的基础。你要会复杂度、稳定性、原地与非原地排序，以及 partition 思想。</p>
+    <div class="tag-row"><span class='tag'>排序</span><span class='tag'>快排</span><span class='tag'>归并</span><span class='tag'>partition</span><span class='tag'>quickselect</span><span class='tag'>稳定性</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>题目直接要求排序、找第 k 大 / 第 k 小、统计逆序对。</li><li>需要先排序再双指针、贪心或合并区间。</li><li>面试官让你手写快排 / 归并排序。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>快速排序平均 O(n log n)，最坏 O(n^2)，不稳定，但原地。</li><li>归并排序稳定、时间 O(n log n)，额外空间 O(n)。</li><li>快速选择利用 partition，把找第 k 大做到平均 O(n)。</li><li>知道 C++ 里 `sort` 很快，但基础排序仍要会手写。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>快排 pivot 选取不当会退化；重复元素多时要注意边界。</li><li>归并时别忘了把剩余部分拼接上去。</li><li>找第 k 大时注意和第 k 小之间的下标换算。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>912</span> <strong>Sort an Array</strong> <span class='level'>M</span> <span class='focus'>快排 / 归并 / 堆排模板</span></li>
+<li><span class='problem-id'>215</span> <strong>Kth Largest Element in an Array</strong> <span class='level'>M</span> <span class='focus'>快速选择 / 堆</span></li>
+<li><span class='problem-id'>56</span> <strong>Merge Intervals</strong> <span class='level'>M</span> <span class='focus'>排序后线性扫描</span></li>
+<li><span class='problem-id'>493</span> <strong>Reverse Pairs</strong> <span class='level'>H</span> <span class='focus'>归并排序统计答案</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>def quick_sort(nums, l, r):
+    if l &gt;= r:
+        return
+    pivot = nums[(l + r) // 2]
+    i, j = l, r
+    while i &lt;= j:
+        while nums[i] &lt; pivot:
+            i += 1
+        while nums[j] &gt; pivot:
+            j -= 1
+        if i &lt;= j:
+            nums[i], nums[j] = nums[j], nums[i]
+            i += 1
+            j -= 1
+    quick_sort(nums, l, j)
+    quick_sort(nums, i, r)
+
+def merge_sort(nums):
+    if len(nums) &lt;= 1:
+        return nums
+    mid = len(nums) // 2
+    left = merge_sort(nums[:mid])
+    right = merge_sort(nums[mid:])
+    ans = []
+    i = j = 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            ans.append(left[i])
+            i += 1
+        else:
+            ans.append(right[j])
+            j += 1
+    ans.extend(left[i:])
+    ans.extend(right[j:])
+    return ans
+
+def quick_select(nums, k):  # 第 k 大
+    k = len(nums) - k
+
+    def select(l, r):
+        pivot = nums[(l + r) // 2]
+        i, j = l, r
+        while i &lt;= j:
+            while nums[i] &lt; pivot:
+                i += 1
+            while nums[j] &gt; pivot:
+                j -= 1
+            if i &lt;= j:
+                nums[i], nums[j] = nums[j], nums[i]
+                i += 1
+                j -= 1
+        if k &lt;= j:
+            return select(l, j)
+        if k &gt;= i:
+            return select(i, r)
+        return nums[k]
+
+    return select(0, len(nums) - 1)</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+void quickSort(vector&lt;int&gt;&amp; a, int l, int r) {
+    if (l &gt;= r) return;
+    int pivot = a[(l + r) &gt;&gt; 1];
+    int i = l, j = r;
+    while (i &lt;= j) {
+        while (a[i] &lt; pivot) ++i;
+        while (a[j] &gt; pivot) --j;
+        if (i &lt;= j) swap(a[i++], a[j--]);
+    }
+    quickSort(a, l, j);
+    quickSort(a, i, r);
+}
+
+vector&lt;int&gt; mergeSort(const vector&lt;int&gt;&amp; a) {
+    if (a.size() &lt;= 1) return a;
+    int mid = (int)a.size() / 2;
+    vector&lt;int&gt; left(a.begin(), a.begin() + mid);
+    vector&lt;int&gt; right(a.begin() + mid, a.end());
+    left = mergeSort(left);
+    right = mergeSort(right);
+    vector&lt;int&gt; ans;
+    int i = 0, j = 0;
+    while (i &lt; (int)left.size() &amp;&amp; j &lt; (int)right.size()) {
+        if (left[i] &lt;= right[j]) ans.push_back(left[i++]);
+        else ans.push_back(right[j++]);
+    }
+    while (i &lt; (int)left.size()) ans.push_back(left[i++]);
+    while (j &lt; (int)right.size()) ans.push_back(right[j++]);
+    return ans;
+}
+
+int kthLargest(vector&lt;int&gt; nums, int k) {
+    nth_element(nums.begin(), nums.end() - k, nums.end());
+    return nums[nums.size() - k];
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="binary-search" data-priority="P0" data-search="二分查找与答案二分 看到“有序”“最小满足条件”“最大可行值”就要想到二分。 二分 lower_bound upper_bound 单调性 答案二分 数组有序，或某个判定函数随着答案变化单调。 要求最左、最右位置，或者最小可行值 / 最大不可行值。 题目规模很大，暴力枚举答案会超时。 704 binary search 标准模板 35 search insert position lower_bound 33 search in rotated sorted array 二分 + 分类讨论 875 koko eating bananas 答案二分 153 find minimum in rotated sorted array 边界判断">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P0</span>
+      <h3>二分查找与答案二分</h3>
+    </div>
+    <p>看到“有序”“最小满足条件”“最大可行值”就要想到二分。</p>
+    <div class="tag-row"><span class='tag'>二分</span><span class='tag'>lower_bound</span><span class='tag'>upper_bound</span><span class='tag'>单调性</span><span class='tag'>答案二分</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>数组有序，或某个判定函数随着答案变化单调。</li><li>要求最左、最右位置，或者最小可行值 / 最大不可行值。</li><li>题目规模很大，暴力枚举答案会超时。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>先想清楚区间定义：闭区间 [l, r] 还是左闭右开 [l, r)。</li><li>模板最核心的是：`while l &lt; r` 与判定函数。</li><li>答案二分常配合贪心、前缀和、Dijkstra、滑动窗口判定。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>mid 更新时注意避免死循环。</li><li>左边界和右边界模板别混。</li><li>答案二分必须先证明单调性。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>704</span> <strong>Binary Search</strong> <span class='level'>E</span> <span class='focus'>标准模板</span></li>
+<li><span class='problem-id'>35</span> <strong>Search Insert Position</strong> <span class='level'>E</span> <span class='focus'>lower_bound</span></li>
+<li><span class='problem-id'>33</span> <strong>Search in Rotated Sorted Array</strong> <span class='level'>M</span> <span class='focus'>二分 + 分类讨论</span></li>
+<li><span class='problem-id'>875</span> <strong>Koko Eating Bananas</strong> <span class='level'>M</span> <span class='focus'>答案二分</span></li>
+<li><span class='problem-id'>153</span> <strong>Find Minimum in Rotated Sorted Array</strong> <span class='level'>M</span> <span class='focus'>边界判断</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>from bisect import bisect_left
+
+def lower_bound(nums, target):
+    l, r = 0, len(nums)
+    while l &lt; r:
+        mid = (l + r) // 2
+        if nums[mid] &gt;= target:
+            r = mid
+        else:
+            l = mid + 1
+    return l
+
+def answer_binary_search(lo, hi, check):
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if check(mid):
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>int lowerBound(const vector&lt;int&gt;&amp; nums, int target) {
+    int l = 0, r = nums.size();
+    while (l &lt; r) {
+        int mid = l + (r - l) / 2;
+        if (nums[mid] &gt;= target) r = mid;
+        else l = mid + 1;
+    }
+    return l;
+}
+
+int answerBinarySearch(int lo, int hi, function&lt;bool(int)&gt; check) {
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (check(mid)) hi = mid;
+        else lo = mid + 1;
+    }
+    return lo;
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="two-pointers-window" data-priority="P0" data-search="双指针与滑动窗口 字符串和数组的超高频模式。一个题看到“连续区间”“最长最短”“去重”就该先想窗口。 双指针 滑动窗口 左右指针 子串 子数组 题目涉及连续子数组、连续子串、最长 / 最短区间。 数组有序后，用左右指针夹逼答案。 窗口内只关心频次、和、种类数、是否满足约束。 167 two sum ii - input array is sorted 双指针夹逼 11 container with most water 贪心式双指针 42 trapping rain water 双指针 / 单调栈 3 longest substring without repeating characters 滑动窗口 76 minimum window substring 窗口收缩逻辑">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P0</span>
+      <h3>双指针与滑动窗口</h3>
+    </div>
+    <p>字符串和数组的超高频模式。一个题看到“连续区间”“最长最短”“去重”就该先想窗口。</p>
+    <div class="tag-row"><span class='tag'>双指针</span><span class='tag'>滑动窗口</span><span class='tag'>左右指针</span><span class='tag'>子串</span><span class='tag'>子数组</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>题目涉及连续子数组、连续子串、最长 / 最短区间。</li><li>数组有序后，用左右指针夹逼答案。</li><li>窗口内只关心频次、和、种类数、是否满足约束。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>双指针常用于有序数组、链表、回文和区间夹逼。</li><li>滑动窗口本质是“右扩 + 左缩”，让区间始终保持合法。</li><li>最常见的状态是频次表、distinct 数、窗口和。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>窗口收缩条件写错最容易出 bug。</li><li>需要分清“恰好满足”“至少满足”“至多满足”。</li><li>很多窗口题需要先写出不变量，再决定什么时候更新答案。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>167</span> <strong>Two Sum II - Input Array Is Sorted</strong> <span class='level'>M</span> <span class='focus'>双指针夹逼</span></li>
+<li><span class='problem-id'>11</span> <strong>Container With Most Water</strong> <span class='level'>M</span> <span class='focus'>贪心式双指针</span></li>
+<li><span class='problem-id'>42</span> <strong>Trapping Rain Water</strong> <span class='level'>H</span> <span class='focus'>双指针 / 单调栈</span></li>
+<li><span class='problem-id'>3</span> <strong>Longest Substring Without Repeating Characters</strong> <span class='level'>M</span> <span class='focus'>滑动窗口</span></li>
+<li><span class='problem-id'>76</span> <strong>Minimum Window Substring</strong> <span class='level'>H</span> <span class='focus'>窗口收缩逻辑</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>def length_of_longest_substring(s: str) -&gt; int:
+    seen = {}
+    left = 0
+    ans = 0
+    for right, ch in enumerate(s):
+        if ch in seen and seen[ch] &gt;= left:
+            left = seen[ch] + 1
+        seen[ch] = right
+        ans = max(ans, right - left + 1)
+    return ans
+
+def two_sum_sorted(nums, target):
+    l, r = 0, len(nums) - 1
+    while l &lt; r:
+        s = nums[l] + nums[r]
+        if s == target:
+            return [l, r]
+        if s &lt; target:
+            l += 1
+        else:
+            r -= 1
+    return []</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>int lengthOfLongestSubstring(string s) {
+    unordered_map&lt;char, int&gt; pos;
+    int left = 0, ans = 0;
+    for (int right = 0; right &lt; (int)s.size(); ++right) {
+        if (pos.count(s[right]) &amp;&amp; pos[s[right]] &gt;= left) {
+            left = pos[s[right]] + 1;
+        }
+        pos[s[right]] = right;
+        ans = max(ans, right - left + 1);
+    }
+    return ans;
+}
+
+vector&lt;int&gt; twoSumSorted(const vector&lt;int&gt;&amp; nums, int target) {
+    int l = 0, r = nums.size() - 1;
+    while (l &lt; r) {
+        int sum = nums[l] + nums[r];
+        if (sum == target) return {l, r};
+        if (sum &lt; target) ++l;
+        else --r;
+    }
+    return {};
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="prefix-sum" data-priority="P0" data-search="前缀和、差分与扫描线 凡是“多次区间求和”“统计满足某条件的子数组”“很多区间加减”都先想前缀和 / 差分。 前缀和 差分 扫描线 区间和 哈希前缀 重复询问某个子数组 / 子矩阵的和。 统计和为 k 的子数组个数、最长长度。 很多区间加一减一，最终只关心每个点的累积值。 560 subarray sum equals k 哈希 + 前缀和 523 continuous subarray sum 模运算 + 前缀和 1094 car pooling 差分数组 304 range sum query 2d - immutable 二维前缀和">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P0</span>
+      <h3>前缀和、差分与扫描线</h3>
+    </div>
+    <p>凡是“多次区间求和”“统计满足某条件的子数组”“很多区间加减”都先想前缀和 / 差分。</p>
+    <div class="tag-row"><span class='tag'>前缀和</span><span class='tag'>差分</span><span class='tag'>扫描线</span><span class='tag'>区间和</span><span class='tag'>哈希前缀</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>重复询问某个子数组 / 子矩阵的和。</li><li>统计和为 k 的子数组个数、最长长度。</li><li>很多区间加一减一，最终只关心每个点的累积值。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>前缀和把区间和化成两次查询之差。</li><li>哈希 + 前缀和可统计某些和出现了多少次。</li><li>差分数组适合离线区间修改，最后一遍前缀恢复。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>前缀和数组通常多开一位，避免边界特判。</li><li>哈希统计时先查再加还是先加再查，顺序别写反。</li><li>二维前缀和和差分的下标偏移很容易出错。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>560</span> <strong>Subarray Sum Equals K</strong> <span class='level'>M</span> <span class='focus'>哈希 + 前缀和</span></li>
+<li><span class='problem-id'>523</span> <strong>Continuous Subarray Sum</strong> <span class='level'>M</span> <span class='focus'>模运算 + 前缀和</span></li>
+<li><span class='problem-id'>1094</span> <strong>Car Pooling</strong> <span class='level'>M</span> <span class='focus'>差分数组</span></li>
+<li><span class='problem-id'>304</span> <strong>Range Sum Query 2D - Immutable</strong> <span class='level'>M</span> <span class='focus'>二维前缀和</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>def subarray_sum(nums, k):
+    cnt = {0: 1}
+    prefix = 0
+    ans = 0
+    for x in nums:
+        prefix += x
+        ans += cnt.get(prefix - k, 0)
+        cnt[prefix] = cnt.get(prefix, 0) + 1
+    return ans
+
+def apply_diff(n, updates):
+    diff = [0] * (n + 1)
+    for l, r, val in updates:
+        diff[l] += val
+        if r + 1 &lt; len(diff):
+            diff[r + 1] -= val
+    ans = [0] * n
+    cur = 0
+    for i in range(n):
+        cur += diff[i]
+        ans[i] = cur
+    return ans</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>int subarraySum(vector&lt;int&gt;&amp; nums, int k) {
+    unordered_map&lt;int, int&gt; cnt;
+    cnt[0] = 1;
+    int prefix = 0, ans = 0;
+    for (int x : nums) {
+        prefix += x;
+        if (cnt.count(prefix - k)) ans += cnt[prefix - k];
+        ++cnt[prefix];
+    }
+    return ans;
+}
+
+vector&lt;int&gt; applyDiff(int n, const vector&lt;array&lt;int, 3&gt;&gt;&amp; updates) {
+    vector&lt;int&gt; diff(n + 1, 0), ans(n);
+    for (auto [l, r, val] : updates) {
+        diff[l] += val;
+        if (r + 1 &lt; (int)diff.size()) diff[r + 1] -= val;
+    }
+    int cur = 0;
+    for (int i = 0; i &lt; n; ++i) {
+        cur += diff[i];
+        ans[i] = cur;
+    }
+    return ans;
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="hash-table" data-priority="P0" data-search="哈希表与频次统计 几乎是面试最常用的数据结构。查找、频次统计、映射、去重、分组都靠它。 哈希 dict unordered_map 计数 分组 题目出现“是否出现过”“频次”“分组”“映射”“o(1) 查询”。 需要把值映射到下标、频次、列表。 想要把暴力 o(n^2) 降到 o(n)。 1 two sum 值到下标的映射 49 group anagrams 分组哈希 128 longest consecutive sequence set 判重 + 起点枚举 347 top k frequent elements 哈希 + 堆 / 桶">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P0</span>
+      <h3>哈希表与频次统计</h3>
+    </div>
+    <p>几乎是面试最常用的数据结构。查找、频次统计、映射、去重、分组都靠它。</p>
+    <div class="tag-row"><span class='tag'>哈希</span><span class='tag'>dict</span><span class='tag'>unordered_map</span><span class='tag'>计数</span><span class='tag'>分组</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>题目出现“是否出现过”“频次”“分组”“映射”“O(1) 查询”。</li><li>需要把值映射到下标、频次、列表。</li><li>想要把暴力 O(n^2) 降到 O(n)。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>判断元素是否存在，用 set；统计次数，用 dict / Counter。</li><li>哈希表是无序的；需要有序就换 map / set。</li><li>字符串分组常用排序后的字符串或频次数组做 key。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>Python 里可变对象不能直接作为 key。</li><li>C++ 自定义哈希要注意 pair / tuple 场景。</li><li>unordered_map 最坏复杂度会退化，但面试中通常可接受。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>1</span> <strong>Two Sum</strong> <span class='level'>E</span> <span class='focus'>值到下标的映射</span></li>
+<li><span class='problem-id'>49</span> <strong>Group Anagrams</strong> <span class='level'>M</span> <span class='focus'>分组哈希</span></li>
+<li><span class='problem-id'>128</span> <strong>Longest Consecutive Sequence</strong> <span class='level'>M</span> <span class='focus'>set 判重 + 起点枚举</span></li>
+<li><span class='problem-id'>347</span> <strong>Top K Frequent Elements</strong> <span class='level'>M</span> <span class='focus'>哈希 + 堆 / 桶</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>from collections import defaultdict
+
+def group_anagrams(strs):
+    groups = defaultdict(list)
+    for s in strs:
+        key = tuple(sorted(s))
+        groups[key].append(s)
+    return list(groups.values())
+
+def longest_consecutive(nums):
+    s = set(nums)
+    ans = 0
+    for x in s:
+        if x - 1 not in s:
+            cur = x
+            length = 1
+            while cur + 1 in s:
+                cur += 1
+                length += 1
+            ans = max(ans, length)
+    return ans</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>vector&lt;vector&lt;string&gt;&gt; groupAnagrams(vector&lt;string&gt;&amp; strs) {
+    unordered_map&lt;string, vector&lt;string&gt;&gt; mp;
+    for (auto&amp; s : strs) {
+        string key = s;
+        sort(key.begin(), key.end());
+        mp[key].push_back(s);
+    }
+    vector&lt;vector&lt;string&gt;&gt; ans;
+    for (auto&amp; [_, group] : mp) ans.push_back(group);
+    return ans;
+}
+
+int longestConsecutive(vector&lt;int&gt;&amp; nums) {
+    unordered_set&lt;int&gt; s(nums.begin(), nums.end());
+    int ans = 0;
+    for (int x : s) {
+        if (!s.count(x - 1)) {
+            int cur = x, len = 1;
+            while (s.count(cur + 1)) {
+                ++cur;
+                ++len;
+            }
+            ans = max(ans, len);
+        }
+    }
+    return ans;
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="stack-queue" data-priority="P0" data-search="栈、队列、单调栈与单调队列 一类非常高频的“结构化思维”题。会用它的人几分钟写完，不会的人容易卡死。 栈 队列 单调栈 单调队列 next greater 括号匹配、表达式求值、撤销回退。 求下一个更大 / 更小元素、柱状图面积、温度等待天数。 滑动窗口最大值 / 最小值，要求 o(n)。 20 valid parentheses 基础栈 155 min stack 辅助栈设计 739 daily temperatures 单调栈 84 largest rectangle in histogram 边界 + 单调栈 239 sliding window maximum 单调队列">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P0</span>
+      <h3>栈、队列、单调栈与单调队列</h3>
+    </div>
+    <p>一类非常高频的“结构化思维”题。会用它的人几分钟写完，不会的人容易卡死。</p>
+    <div class="tag-row"><span class='tag'>栈</span><span class='tag'>队列</span><span class='tag'>单调栈</span><span class='tag'>单调队列</span><span class='tag'>next greater</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>括号匹配、表达式求值、撤销回退。</li><li>求下一个更大 / 更小元素、柱状图面积、温度等待天数。</li><li>滑动窗口最大值 / 最小值，要求 O(n)。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>栈适合维护“最近、尚未匹配”的元素。</li><li>单调栈本质是维护一组候选，元素只进栈出栈一次。</li><li>单调队列用于滑动窗口极值，队头永远是当前答案。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>单调栈要想清楚存下标还是存值，通常存下标更通用。</li><li>滑动窗口队列里要先弹出过期元素，再加入新元素。</li><li>注意是严格单调还是非严格单调。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>20</span> <strong>Valid Parentheses</strong> <span class='level'>E</span> <span class='focus'>基础栈</span></li>
+<li><span class='problem-id'>155</span> <strong>Min Stack</strong> <span class='level'>M</span> <span class='focus'>辅助栈设计</span></li>
+<li><span class='problem-id'>739</span> <strong>Daily Temperatures</strong> <span class='level'>M</span> <span class='focus'>单调栈</span></li>
+<li><span class='problem-id'>84</span> <strong>Largest Rectangle in Histogram</strong> <span class='level'>H</span> <span class='focus'>边界 + 单调栈</span></li>
+<li><span class='problem-id'>239</span> <strong>Sliding Window Maximum</strong> <span class='level'>H</span> <span class='focus'>单调队列</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>from collections import deque
+
+def daily_temperatures(temperatures):
+    ans = [0] * len(temperatures)
+    st = []
+    for i, t in enumerate(temperatures):
+        while st and temperatures[st[-1]] &lt; t:
+            j = st.pop()
+            ans[j] = i - j
+        st.append(i)
+    return ans
+
+def max_sliding_window(nums, k):
+    q = deque()
+    ans = []
+    for i, x in enumerate(nums):
+        while q and q[0] &lt;= i - k:
+            q.popleft()
+        while q and nums[q[-1]] &lt;= x:
+            q.pop()
+        q.append(i)
+        if i &gt;= k - 1:
+            ans.append(nums[q[0]])
+    return ans</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>vector&lt;int&gt; dailyTemperatures(vector&lt;int&gt;&amp; temperatures) {
+    int n = temperatures.size();
+    vector&lt;int&gt; ans(n, 0);
+    stack&lt;int&gt; st;
+    for (int i = 0; i &lt; n; ++i) {
+        while (!st.empty() &amp;&amp; temperatures[st.top()] &lt; temperatures[i]) {
+            int j = st.top();
+            st.pop();
+            ans[j] = i - j;
+        }
+        st.push(i);
+    }
+    return ans;
+}
+
+vector&lt;int&gt; maxSlidingWindow(vector&lt;int&gt;&amp; nums, int k) {
+    deque&lt;int&gt; q;
+    vector&lt;int&gt; ans;
+    for (int i = 0; i &lt; (int)nums.size(); ++i) {
+        while (!q.empty() &amp;&amp; q.front() &lt;= i - k) q.pop_front();
+        while (!q.empty() &amp;&amp; nums[q.back()] &lt;= nums[i]) q.pop_back();
+        q.push_back(i);
+        if (i &gt;= k - 1) ans.push_back(nums[q.front()]);
+    }
+    return ans;
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="heap" data-priority="P0" data-search="堆、top k 与双堆 只要题目提到实时维护最大值 / 最小值 / 第 k 大，优先想堆。 堆 priority_queue heapq top k 双堆 数据流、实时插入、不断查询最大 / 最小 / 中位数。 找前 k 大、前 k 小、合并 k 个有序结构。 候选集很大，但每次只关心最优几个元素。 215 kth largest element in an array 堆 / 快速选择 347 top k frequent elements 小根堆保留前 k 295 find median from data stream 双堆 23 merge k sorted lists 多路归并">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P0</span>
+      <h3>堆、Top K 与双堆</h3>
+    </div>
+    <p>只要题目提到实时维护最大值 / 最小值 / 第 k 大，优先想堆。</p>
+    <div class="tag-row"><span class='tag'>堆</span><span class='tag'>priority_queue</span><span class='tag'>heapq</span><span class='tag'>Top K</span><span class='tag'>双堆</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>数据流、实时插入、不断查询最大 / 最小 / 中位数。</li><li>找前 k 大、前 k 小、合并 k 个有序结构。</li><li>候选集很大，但每次只关心最优几个元素。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>Python `heapq` 是最小堆；最大堆通常存负数。</li><li>C++ `priority_queue&lt;int&gt;` 默认大根堆；小根堆用 `greater&lt;int&gt;`。</li><li>流式中位数常用双堆：左边大根堆，右边小根堆。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>堆不保证整体有序，只保证堆顶最值。</li><li>懒删除技巧很常见，但需要额外哈希记录无效元素。</li><li>Top K 题别忘了比较小根堆大小是否超过 k。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>215</span> <strong>Kth Largest Element in an Array</strong> <span class='level'>M</span> <span class='focus'>堆 / 快速选择</span></li>
+<li><span class='problem-id'>347</span> <strong>Top K Frequent Elements</strong> <span class='level'>M</span> <span class='focus'>小根堆保留前 k</span></li>
+<li><span class='problem-id'>295</span> <strong>Find Median from Data Stream</strong> <span class='level'>H</span> <span class='focus'>双堆</span></li>
+<li><span class='problem-id'>23</span> <strong>Merge k Sorted Lists</strong> <span class='level'>H</span> <span class='focus'>多路归并</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>import heapq
+
+def top_k_frequent(nums, k):
+    freq = {}
+    for x in nums:
+        freq[x] = freq.get(x, 0) + 1
+    heap = []
+    for x, cnt in freq.items():
+        heapq.heappush(heap, (cnt, x))
+        if len(heap) &gt; k:
+            heapq.heappop(heap)
+    return [x for _, x in heap]
+
+class MedianFinder:
+    def __init__(self):
+        self.small = []  # max heap by negative values
+        self.large = []  # min heap
+
+    def addNum(self, num):
+        heapq.heappush(self.small, -num)
+        heapq.heappush(self.large, -heapq.heappop(self.small))
+        if len(self.large) &gt; len(self.small):
+            heapq.heappush(self.small, -heapq.heappop(self.large))
+
+    def findMedian(self):
+        if len(self.small) &gt; len(self.large):
+            return -self.small[0]
+        return (-self.small[0] + self.large[0]) / 2</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>vector&lt;int&gt; topKFrequent(vector&lt;int&gt;&amp; nums, int k) {
+    unordered_map&lt;int, int&gt; freq;
+    for (int x : nums) ++freq[x];
+    priority_queue&lt;pair&lt;int, int&gt;, vector&lt;pair&lt;int, int&gt;&gt;, greater&lt;pair&lt;int, int&gt;&gt;&gt; pq;
+    for (auto&amp; [x, cnt] : freq) {
+        pq.push({cnt, x});
+        if ((int)pq.size() &gt; k) pq.pop();
+    }
+    vector&lt;int&gt; ans;
+    while (!pq.empty()) {
+        ans.push_back(pq.top().second);
+        pq.pop();
+    }
+    return ans;
+}
+
+class MedianFinder {
+public:
+    priority_queue&lt;int&gt; small;
+    priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; large;
+
+    void addNum(int num) {
+        small.push(num);
+        large.push(small.top());
+        small.pop();
+        if (large.size() &gt; small.size()) {
+            small.push(large.top());
+            large.pop();
+        }
+    }
+
+    double findMedian() {
+        if (small.size() &gt; large.size()) return small.top();
+        return (small.top() + large.top()) / 2.0;
+    }
+};</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="linked-list" data-priority="P0" data-search="链表基础与经典操作 链表题本身不难，但非常考代码细节、指针顺序和 dummy node 的使用习惯。 链表 快慢指针 dummy node 翻转 合并 反转、合并、重排、删除倒数第 k 个节点。 判断是否有环、找环入口、中点、相交点。 需要原地操作节点，不允许额外数组。 206 reverse linked list 翻转模板 141 linked list cycle 快慢指针 21 merge two sorted lists dummy node 143 reorder list 中点 + 翻转 + 合并">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P0</span>
+      <h3>链表基础与经典操作</h3>
+    </div>
+    <p>链表题本身不难，但非常考代码细节、指针顺序和 dummy node 的使用习惯。</p>
+    <div class="tag-row"><span class='tag'>链表</span><span class='tag'>快慢指针</span><span class='tag'>dummy node</span><span class='tag'>翻转</span><span class='tag'>合并</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>反转、合并、重排、删除倒数第 k 个节点。</li><li>判断是否有环、找环入口、中点、相交点。</li><li>需要原地操作节点，不允许额外数组。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>几乎所有链表题都建议先画图。</li><li>dummy node 能统一头节点被修改的情况。</li><li>快慢指针能解决中点、环、k 步差等问题。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>改指针顺序错一步就会断链。</li><li>反转链表要先保存 `next`。</li><li>链表排序 / 重排时要注意断开中间节点。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>206</span> <strong>Reverse Linked List</strong> <span class='level'>E</span> <span class='focus'>翻转模板</span></li>
+<li><span class='problem-id'>141</span> <strong>Linked List Cycle</strong> <span class='level'>E</span> <span class='focus'>快慢指针</span></li>
+<li><span class='problem-id'>21</span> <strong>Merge Two Sorted Lists</strong> <span class='level'>E</span> <span class='focus'>dummy node</span></li>
+<li><span class='problem-id'>143</span> <strong>Reorder List</strong> <span class='level'>M</span> <span class='focus'>中点 + 翻转 + 合并</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+def reverse_list(head):
+    prev = None
+    cur = head
+    while cur:
+        nxt = cur.next
+        cur.next = prev
+        prev = cur
+        cur = nxt
+    return prev
+
+def has_cycle(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow is fast:
+            return True
+    return False</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>struct ListNode {
+    int val;
+    ListNode* next;
+    ListNode(int x) : val(x), next(nullptr) {}
+};
+
+ListNode* reverseList(ListNode* head) {
+    ListNode* prev = nullptr;
+    while (head) {
+        ListNode* nxt = head-&gt;next;
+        head-&gt;next = prev;
+        prev = head;
+        head = nxt;
+    }
+    return prev;
+}
+
+bool hasCycle(ListNode* head) {
+    ListNode* slow = head;
+    ListNode* fast = head;
+    while (fast &amp;&amp; fast-&gt;next) {
+        slow = slow-&gt;next;
+        fast = fast-&gt;next-&gt;next;
+        if (slow == fast) return true;
+    }
+    return false;
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="tree-traversal" data-priority="P0" data-search="二叉树遍历、递归与层序遍历 二叉树题极高频。你要做到看到题就能快速判断是 dfs、bfs 还是树形 dp。 树 dfs bfs 递归 层序遍历 前中后序 题目要求最大深度、路径和、最近公共祖先、层序输出。 节点之间天然有父子关系。 解法要在子树信息基础上合并答案。 102 binary tree level order traversal 层序模板 104 maximum depth of binary tree dfs 基础 226 invert binary tree 递归交换 236 lowest common ancestor of a binary tree 树上递归定义 124 binary tree maximum path sum 树形 dp">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P0</span>
+      <h3>二叉树遍历、递归与层序遍历</h3>
+    </div>
+    <p>二叉树题极高频。你要做到看到题就能快速判断是 DFS、BFS 还是树形 DP。</p>
+    <div class="tag-row"><span class='tag'>树</span><span class='tag'>DFS</span><span class='tag'>BFS</span><span class='tag'>递归</span><span class='tag'>层序遍历</span><span class='tag'>前中后序</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>题目要求最大深度、路径和、最近公共祖先、层序输出。</li><li>节点之间天然有父子关系。</li><li>解法要在子树信息基础上合并答案。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>递归函数要先定义返回值含义。</li><li>层序遍历通常用队列，DFS 通常用递归或显式栈。</li><li>树题写法最稳的是：base case -&gt; 递归左右 -&gt; 合并结果。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>别把二叉树和 BST 混为一谈。</li><li>路径题要分清是“从根开始”还是“任意起点任意终点”。</li><li>递归时返回值和全局答案各自负责什么要想清楚。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>102</span> <strong>Binary Tree Level Order Traversal</strong> <span class='level'>M</span> <span class='focus'>层序模板</span></li>
+<li><span class='problem-id'>104</span> <strong>Maximum Depth of Binary Tree</strong> <span class='level'>E</span> <span class='focus'>DFS 基础</span></li>
+<li><span class='problem-id'>226</span> <strong>Invert Binary Tree</strong> <span class='level'>E</span> <span class='focus'>递归交换</span></li>
+<li><span class='problem-id'>236</span> <strong>Lowest Common Ancestor of a Binary Tree</strong> <span class='level'>M</span> <span class='focus'>树上递归定义</span></li>
+<li><span class='problem-id'>124</span> <strong>Binary Tree Maximum Path Sum</strong> <span class='level'>H</span> <span class='focus'>树形 DP</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>from collections import deque
+
+def preorder(root):
+    ans = []
+
+    def dfs(node):
+        if not node:
+            return
+        ans.append(node.val)
+        dfs(node.left)
+        dfs(node.right)
+
+    dfs(root)
+    return ans
+
+def level_order(root):
+    if not root:
+        return []
+    q = deque([root])
+    ans = []
+    while q:
+        level = []
+        for _ in range(len(q)):
+            node = q.popleft()
+            level.append(node.val)
+            if node.left:
+                q.append(node.left)
+            if node.right:
+                q.append(node.right)
+        ans.append(level)
+    return ans</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>void preorder(TreeNode* root, vector&lt;int&gt;&amp; ans) {
+    if (!root) return;
+    ans.push_back(root-&gt;val);
+    preorder(root-&gt;left, ans);
+    preorder(root-&gt;right, ans);
+}
+
+vector&lt;vector&lt;int&gt;&gt; levelOrder(TreeNode* root) {
+    vector&lt;vector&lt;int&gt;&gt; ans;
+    if (!root) return ans;
+    queue&lt;TreeNode*&gt; q;
+    q.push(root);
+    while (!q.empty()) {
+        int sz = q.size();
+        vector&lt;int&gt; level;
+        while (sz--) {
+            auto* node = q.front();
+            q.pop();
+            level.push_back(node-&gt;val);
+            if (node-&gt;left) q.push(node-&gt;left);
+            if (node-&gt;right) q.push(node-&gt;right);
+        }
+        ans.push_back(level);
+    }
+    return ans;
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="bst-red-black" data-priority="P1" data-search="bst、平衡树与红黑树 bst 与平衡树是“有序数据结构”的核心。红黑树在面试中更常被问概念，而不是完整手写实现。 bst avl 红黑树 set map 有序容器 需要有序插入、删除、查询第 k 小、前驱后继。 需要在 o(log n) 内维护一个动态有序集合。 被追问 `map/set` 与 `unordered_map/set` 的差异。 98 validate binary search tree bst 定义 230 kth smallest element in a bst 中序遍历 235 lowest common ancestor of a binary search tree 利用有序性 1206 design skiplist 跳表作为平衡树替代设计题">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P1</span>
+      <h3>BST、平衡树与红黑树</h3>
+    </div>
+    <p>BST 与平衡树是“有序数据结构”的核心。红黑树在面试中更常被问概念，而不是完整手写实现。</p>
+    <div class="tag-row"><span class='tag'>BST</span><span class='tag'>AVL</span><span class='tag'>红黑树</span><span class='tag'>set</span><span class='tag'>map</span><span class='tag'>有序容器</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>需要有序插入、删除、查询第 k 小、前驱后继。</li><li>需要在 O(log n) 内维护一个动态有序集合。</li><li>被追问 `map/set` 与 `unordered_map/set` 的差异。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>普通 BST 最坏会退化成链表，平衡树保证 O(log n)。</li><li>红黑树核心是颜色约束 + 旋转 + 染色，工程上比 AVL 更常见。</li><li>常见实现里 `std::map / std::set` 往往是红黑树，但这是实现细节，不是标准硬性要求。</li><li>面试里更常考：BST 性质、验证、增删查、迭代器、中序有序。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>BST 题要注意严格小于和小于等于的区别。</li><li>红黑树从零手写代价大，优先掌握性质和旋转思想。</li><li>别把堆和 BST 搞混：堆只保证局部序，BST 保证中序有序。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>98</span> <strong>Validate Binary Search Tree</strong> <span class='level'>M</span> <span class='focus'>BST 定义</span></li>
+<li><span class='problem-id'>230</span> <strong>Kth Smallest Element in a BST</strong> <span class='level'>M</span> <span class='focus'>中序遍历</span></li>
+<li><span class='problem-id'>235</span> <strong>Lowest Common Ancestor of a Binary Search Tree</strong> <span class='level'>M</span> <span class='focus'>利用有序性</span></li>
+<li><span class='problem-id'>1206</span> <strong>Design Skiplist</strong> <span class='level'>H</span> <span class='focus'>跳表作为平衡树替代设计题</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>def is_valid_bst(root):
+    def dfs(node, lo, hi):
+        if not node:
+            return True
+        if not (lo &lt; node.val &lt; hi):
+            return False
+        return dfs(node.left, lo, node.val) and dfs(node.right, node.val, hi)
+
+    return dfs(root, float(&quot;-inf&quot;), float(&quot;inf&quot;))
+
+# 红黑树更常考概念：
+# 1. 节点红或黑
+# 2. 根为黑
+# 3. 红节点不能有红孩子
+# 4. 任一节点到所有叶子空节点的黑高相同
+# 5. 插入删除通过旋转 + 染色维持平衡</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>bool isValidBST(TreeNode* root, long long lo = LLONG_MIN, long long hi = LLONG_MAX) {
+    if (!root) return true;
+    if (!(lo &lt; root-&gt;val &amp;&amp; root-&gt;val &lt; hi)) return false;
+    return isValidBST(root-&gt;left, lo, root-&gt;val)
+        &amp;&amp; isValidBST(root-&gt;right, root-&gt;val, hi);
+}
+
+struct RBNode {
+    int key;
+    bool red;
+    RBNode *left, *right, *parent;
+};
+
+void leftRotate(RBNode*&amp; root, RBNode* x) {
+    RBNode* y = x-&gt;right;
+    x-&gt;right = y-&gt;left;
+    if (y-&gt;left) y-&gt;left-&gt;parent = x;
+    y-&gt;parent = x-&gt;parent;
+    if (!x-&gt;parent) root = y;
+    else if (x == x-&gt;parent-&gt;left) x-&gt;parent-&gt;left = y;
+    else x-&gt;parent-&gt;right = y;
+    y-&gt;left = x;
+    x-&gt;parent = y;
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="trie" data-priority="P1" data-search="trie、字典树与 xor trie 字符串前缀检索和位运算异或最大值的常见武器。 trie 字典树 前缀树 xor 字符串索引 题目涉及单词前缀、词典匹配、自动补全。 需要高效判断某前缀是否存在。 求与某数异或结果最大，通常想到 bitwise trie。 208 implement trie (prefix tree) trie 基础模板 211 design add and search words data structure trie + dfs 212 word search ii trie + 回溯剪枝 421 maximum xor of two numbers in an array xor trie">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P1</span>
+      <h3>Trie、字典树与 XOR Trie</h3>
+    </div>
+    <p>字符串前缀检索和位运算异或最大值的常见武器。</p>
+    <div class="tag-row"><span class='tag'>Trie</span><span class='tag'>字典树</span><span class='tag'>前缀树</span><span class='tag'>XOR</span><span class='tag'>字符串索引</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>题目涉及单词前缀、词典匹配、自动补全。</li><li>需要高效判断某前缀是否存在。</li><li>求与某数异或结果最大，通常想到 bitwise trie。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>每个节点代表一个前缀，边代表字符 / 二进制位。</li><li>字符串 Trie 常用于搜索和前缀统计。</li><li>异或 Trie 通常从高位到低位贪心走相反位。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>Trie 容易写得很占空间，工程里常要压缩。</li><li>字符串匹配题经常要在 Trie 基础上配合 DFS / 回溯。</li><li>注意大小写、字符集和结束标记。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>208</span> <strong>Implement Trie (Prefix Tree)</strong> <span class='level'>M</span> <span class='focus'>Trie 基础模板</span></li>
+<li><span class='problem-id'>211</span> <strong>Design Add and Search Words Data Structure</strong> <span class='level'>M</span> <span class='focus'>Trie + DFS</span></li>
+<li><span class='problem-id'>212</span> <strong>Word Search II</strong> <span class='level'>H</span> <span class='focus'>Trie + 回溯剪枝</span></li>
+<li><span class='problem-id'>421</span> <strong>Maximum XOR of Two Numbers in an Array</strong> <span class='level'>M</span> <span class='focus'>XOR Trie</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.end = False
+
+class Trie:
+    def __init__(self):
+        self.root = TrieNode()
+
+    def insert(self, word):
+        node = self.root
+        for ch in word:
+            node = node.children.setdefault(ch, TrieNode())
+        node.end = True
+
+    def search(self, word):
+        node = self.root
+        for ch in word:
+            if ch not in node.children:
+                return False
+            node = node.children[ch]
+        return node.end
+
+    def startsWith(self, prefix):
+        node = self.root
+        for ch in prefix:
+            if ch not in node.children:
+                return False
+            node = node.children[ch]
+        return True</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>struct TrieNode {
+    TrieNode* child[26] = {};
+    bool end = false;
+};
+
+class Trie {
+public:
+    TrieNode* root = new TrieNode();
+
+    void insert(const string&amp; word) {
+        TrieNode* node = root;
+        for (char ch : word) {
+            int idx = ch - &#x27;a&#x27;;
+            if (!node-&gt;child[idx]) node-&gt;child[idx] = new TrieNode();
+            node = node-&gt;child[idx];
+        }
+        node-&gt;end = true;
+    }
+
+    bool search(const string&amp; word) {
+        TrieNode* node = root;
+        for (char ch : word) {
+            int idx = ch - &#x27;a&#x27;;
+            if (!node-&gt;child[idx]) return false;
+            node = node-&gt;child[idx];
+        }
+        return node-&gt;end;
+    }
+};</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="backtracking" data-priority="P0" data-search="回溯、dfs 与分治搜索 回溯题的本质是“枚举一棵决策树”，关键在于状态设计、撤销操作和剪枝。 回溯 dfs 子集 排列 组合 剪枝 所有子集、排列、组合、路径枚举。 n 皇后、括号生成、切割、分配等搜索问题。 题目规模不大，但需要遍历所有可能方案。 46 permutations 排列回溯 78 subsets 子集回溯 39 combination sum 组合 + 剪枝 51 n-queens 约束搜索 79 word search 二维 dfs">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P0</span>
+      <h3>回溯、DFS 与分治搜索</h3>
+    </div>
+    <p>回溯题的本质是“枚举一棵决策树”，关键在于状态设计、撤销操作和剪枝。</p>
+    <div class="tag-row"><span class='tag'>回溯</span><span class='tag'>DFS</span><span class='tag'>子集</span><span class='tag'>排列</span><span class='tag'>组合</span><span class='tag'>剪枝</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>所有子集、排列、组合、路径枚举。</li><li>N 皇后、括号生成、切割、分配等搜索问题。</li><li>题目规模不大，但需要遍历所有可能方案。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>回溯模板：选择 -&gt; 递归 -&gt; 撤销选择。</li><li>排列题常用 `used` 数组；组合题常用 `start` 控制起点。</li><li>排序后剪枝能明显降低分支数。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>别忘了撤销现场。</li><li>去重题通常需要先排序，然后跳过同层重复。</li><li>面试时要先说清楚状态、终止条件和剪枝策略。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>46</span> <strong>Permutations</strong> <span class='level'>M</span> <span class='focus'>排列回溯</span></li>
+<li><span class='problem-id'>78</span> <strong>Subsets</strong> <span class='level'>M</span> <span class='focus'>子集回溯</span></li>
+<li><span class='problem-id'>39</span> <strong>Combination Sum</strong> <span class='level'>M</span> <span class='focus'>组合 + 剪枝</span></li>
+<li><span class='problem-id'>51</span> <strong>N-Queens</strong> <span class='level'>H</span> <span class='focus'>约束搜索</span></li>
+<li><span class='problem-id'>79</span> <strong>Word Search</strong> <span class='level'>M</span> <span class='focus'>二维 DFS</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>def permute(nums):
+    ans = []
+    path = []
+    used = [False] * len(nums)
+
+    def dfs():
+        if len(path) == len(nums):
+            ans.append(path[:])
+            return
+        for i, x in enumerate(nums):
+            if used[i]:
+                continue
+            used[i] = True
+            path.append(x)
+            dfs()
+            path.pop()
+            used[i] = False
+
+    dfs()
+    return ans</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>void dfs(vector&lt;int&gt;&amp; nums, vector&lt;int&gt;&amp; path, vector&lt;int&gt;&amp; used, vector&lt;vector&lt;int&gt;&gt;&amp; ans) {
+    if (path.size() == nums.size()) {
+        ans.push_back(path);
+        return;
+    }
+    for (int i = 0; i &lt; (int)nums.size(); ++i) {
+        if (used[i]) continue;
+        used[i] = 1;
+        path.push_back(nums[i]);
+        dfs(nums, path, used, ans);
+        path.pop_back();
+        used[i] = 0;
+    }
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="greedy-interval" data-priority="P1" data-search="贪心与区间问题 很多题不是 dp，而是“证明局部最优能导向全局最优”。 贪心 区间 排序 局部最优 覆盖 要求最少区间数、最多不重叠数、能否到达终点。 每步只需选当前最优选择。 题目常与排序后的区间处理结合出现。 55 jump game 最远可达贪心 45 jump game ii 分层贪心 435 non-overlapping intervals 按终点排序 763 partition labels 边界贪心 134 gas station 可行起点推导">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P1</span>
+      <h3>贪心与区间问题</h3>
+    </div>
+    <p>很多题不是 DP，而是“证明局部最优能导向全局最优”。</p>
+    <div class="tag-row"><span class='tag'>贪心</span><span class='tag'>区间</span><span class='tag'>排序</span><span class='tag'>局部最优</span><span class='tag'>覆盖</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>要求最少区间数、最多不重叠数、能否到达终点。</li><li>每步只需选当前最优选择。</li><li>题目常与排序后的区间处理结合出现。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>贪心最关键的是证明，不是写代码。</li><li>区间题常见套路：按起点排序合并、按终点排序选最多。</li><li>如果贪心写不出来，再想 DP 或图论。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>很多题看起来像贪心，实则需要 DP。</li><li>跳跃游戏、加油站要解释为什么局部策略成立。</li><li>区间端点是否闭合要一致。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>55</span> <strong>Jump Game</strong> <span class='level'>M</span> <span class='focus'>最远可达贪心</span></li>
+<li><span class='problem-id'>45</span> <strong>Jump Game II</strong> <span class='level'>M</span> <span class='focus'>分层贪心</span></li>
+<li><span class='problem-id'>435</span> <strong>Non-overlapping Intervals</strong> <span class='level'>M</span> <span class='focus'>按终点排序</span></li>
+<li><span class='problem-id'>763</span> <strong>Partition Labels</strong> <span class='level'>M</span> <span class='focus'>边界贪心</span></li>
+<li><span class='problem-id'>134</span> <strong>Gas Station</strong> <span class='level'>M</span> <span class='focus'>可行起点推导</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>def merge(intervals):
+    intervals.sort()
+    ans = []
+    for l, r in intervals:
+        if not ans or ans[-1][1] &lt; l:
+            ans.append([l, r])
+        else:
+            ans[-1][1] = max(ans[-1][1], r)
+    return ans
+
+def can_jump(nums):
+    farthest = 0
+    for i, step in enumerate(nums):
+        if i &gt; farthest:
+            return False
+        farthest = max(farthest, i + step)
+    return True</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>vector&lt;vector&lt;int&gt;&gt; merge(vector&lt;vector&lt;int&gt;&gt;&amp; intervals) {
+    sort(intervals.begin(), intervals.end());
+    vector&lt;vector&lt;int&gt;&gt; ans;
+    for (auto&amp; it : intervals) {
+        if (ans.empty() || ans.back()[1] &lt; it[0]) ans.push_back(it);
+        else ans.back()[1] = max(ans.back()[1], it[1]);
+    }
+    return ans;
+}
+
+bool canJump(vector&lt;int&gt;&amp; nums) {
+    int farthest = 0;
+    for (int i = 0; i &lt; (int)nums.size(); ++i) {
+        if (i &gt; farthest) return false;
+        farthest = max(farthest, i + nums[i]);
+    }
+    return true;
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="graph-traversal" data-priority="P0" data-search="图遍历：dfs、bfs 与网格图 图题第一步永远是建模：点是什么、边是什么、有向还是无向、权重有没有。 图 dfs bfs 邻接表 网格图 连通块 岛屿、连通块、社交关系、依赖关系、最短步数。 网格题可把每个格子视为节点。 要求最少步数，多半先想 bfs。 200 number of islands 网格 dfs / bfs 133 clone graph 图遍历 + 拷贝 994 rotting oranges 多源 bfs 127 word ladder 图建模 + bfs">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P0</span>
+      <h3>图遍历：DFS、BFS 与网格图</h3>
+    </div>
+    <p>图题第一步永远是建模：点是什么、边是什么、有向还是无向、权重有没有。</p>
+    <div class="tag-row"><span class='tag'>图</span><span class='tag'>DFS</span><span class='tag'>BFS</span><span class='tag'>邻接表</span><span class='tag'>网格图</span><span class='tag'>连通块</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>岛屿、连通块、社交关系、依赖关系、最短步数。</li><li>网格题可把每个格子视为节点。</li><li>要求最少步数，多半先想 BFS。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>无权最短路优先 BFS；只是遍历连通块则 DFS/BFS 都行。</li><li>图的存储以邻接表最常见。</li><li>网格 BFS / DFS 重点在方向数组和 visited。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>无向图建边要双向。</li><li>BFS 访问标记最好在入队时做，避免重复入队。</li><li>递归 DFS 在 Python 里可能爆栈，必要时改显式栈。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>200</span> <strong>Number of Islands</strong> <span class='level'>M</span> <span class='focus'>网格 DFS / BFS</span></li>
+<li><span class='problem-id'>133</span> <strong>Clone Graph</strong> <span class='level'>M</span> <span class='focus'>图遍历 + 拷贝</span></li>
+<li><span class='problem-id'>994</span> <strong>Rotting Oranges</strong> <span class='level'>M</span> <span class='focus'>多源 BFS</span></li>
+<li><span class='problem-id'>127</span> <strong>Word Ladder</strong> <span class='level'>H</span> <span class='focus'>图建模 + BFS</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>from collections import deque
+
+def bfs_shortest_path(graph, start):
+    dist = {start: 0}
+    q = deque([start])
+    while q:
+        u = q.popleft()
+        for v in graph[u]:
+            if v not in dist:
+                dist[v] = dist[u] + 1
+                q.append(v)
+    return dist
+
+def num_islands(grid):
+    m, n = len(grid), len(grid[0])
+
+    def dfs(i, j):
+        if i &lt; 0 or i &gt;= m or j &lt; 0 or j &gt;= n or grid[i][j] != &quot;1&quot;:
+            return
+        grid[i][j] = &quot;0&quot;
+        dfs(i + 1, j)
+        dfs(i - 1, j)
+        dfs(i, j + 1)
+        dfs(i, j - 1)
+
+    ans = 0
+    for i in range(m):
+        for j in range(n):
+            if grid[i][j] == &quot;1&quot;:
+                ans += 1
+                dfs(i, j)
+    return ans</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>vector&lt;int&gt; bfsShortestPath(vector&lt;vector&lt;int&gt;&gt;&amp; graph, int start) {
+    int n = graph.size();
+    vector&lt;int&gt; dist(n, -1);
+    queue&lt;int&gt; q;
+    dist[start] = 0;
+    q.push(start);
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        for (int v : graph[u]) {
+            if (dist[v] == -1) {
+                dist[v] = dist[u] + 1;
+                q.push(v);
+            }
+        }
+    }
+    return dist;
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="topo" data-priority="P1" data-search="拓扑排序与 dag 依赖关系题几乎都能抽象成 dag。无环时才能有拓扑序。 拓扑排序 dag 入度 课程表 有向图 先修课、依赖、编译顺序、任务调度。 题目要判断图中是否有环。 边有方向，且语义是“必须先做 a 才能做 b”。 207 course schedule 判环 210 course schedule ii 输出拓扑序 269 alien dictionary 建图 + 字典序 329 longest increasing path in a matrix dag 思维">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P1</span>
+      <h3>拓扑排序与 DAG</h3>
+    </div>
+    <p>依赖关系题几乎都能抽象成 DAG。无环时才能有拓扑序。</p>
+    <div class="tag-row"><span class='tag'>拓扑排序</span><span class='tag'>DAG</span><span class='tag'>入度</span><span class='tag'>课程表</span><span class='tag'>有向图</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>先修课、依赖、编译顺序、任务调度。</li><li>题目要判断图中是否有环。</li><li>边有方向，且语义是“必须先做 A 才能做 B”。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>Kahn 算法：统计入度，把入度为 0 的点入队。</li><li>DFS 拓扑排序本质上是后序逆序。</li><li>DAG 上很多题可以转成 DP。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>有向图和无向图的建图方式不同。</li><li>课程表 II 要输出顺序；课程表 I 只要判断可行。</li><li>矩阵中的严格递增路径也可视作 DAG。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>207</span> <strong>Course Schedule</strong> <span class='level'>M</span> <span class='focus'>判环</span></li>
+<li><span class='problem-id'>210</span> <strong>Course Schedule II</strong> <span class='level'>M</span> <span class='focus'>输出拓扑序</span></li>
+<li><span class='problem-id'>269</span> <strong>Alien Dictionary</strong> <span class='level'>H</span> <span class='focus'>建图 + 字典序</span></li>
+<li><span class='problem-id'>329</span> <strong>Longest Increasing Path in a Matrix</strong> <span class='level'>H</span> <span class='focus'>DAG 思维</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>from collections import deque
+
+def topo_sort(n, edges):
+    graph = [[] for _ in range(n)]
+    indeg = [0] * n
+    for u, v in edges:
+        graph[u].append(v)
+        indeg[v] += 1
+    q = deque(i for i in range(n) if indeg[i] == 0)
+    order = []
+    while q:
+        u = q.popleft()
+        order.append(u)
+        for v in graph[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0:
+                q.append(v)
+    return order if len(order) == n else []</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>vector&lt;int&gt; topoSort(int n, vector&lt;pair&lt;int, int&gt;&gt;&amp; edges) {
+    vector&lt;vector&lt;int&gt;&gt; g(n);
+    vector&lt;int&gt; indeg(n, 0);
+    for (auto [u, v] : edges) {
+        g[u].push_back(v);
+        ++indeg[v];
+    }
+    queue&lt;int&gt; q;
+    for (int i = 0; i &lt; n; ++i) if (indeg[i] == 0) q.push(i);
+    vector&lt;int&gt; order;
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        order.push_back(u);
+        for (int v : g[u]) {
+            if (--indeg[v] == 0) q.push(v);
+        }
+    }
+    if ((int)order.size() != n) return {};
+    return order;
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="union-find" data-priority="P1" data-search="并查集、连通块与最小生成树 并查集非常适合处理动态连通性；kruskal 算法几乎离不开它。 并查集 dsu union find mst kruskal 连通块合并、朋友圈、冗余边、岛屿动态合并。 最小生成树、边按权值排序后逐步选择。 需要快速回答两个点是否属于同一集合。 547 number of provinces 并查集 / dfs 都可 684 redundant connection 成环检测 721 accounts merge 合并集合 1584 min cost to connect all points kruskal / prim">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P1</span>
+      <h3>并查集、连通块与最小生成树</h3>
+    </div>
+    <p>并查集非常适合处理动态连通性；Kruskal 算法几乎离不开它。</p>
+    <div class="tag-row"><span class='tag'>并查集</span><span class='tag'>DSU</span><span class='tag'>Union Find</span><span class='tag'>MST</span><span class='tag'>Kruskal</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>连通块合并、朋友圈、冗余边、岛屿动态合并。</li><li>最小生成树、边按权值排序后逐步选择。</li><li>需要快速回答两个点是否属于同一集合。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>核心优化是路径压缩 + 按秩 / 按大小合并。</li><li>Kruskal：边排序，从小到大尝试加入，不成环就选。</li><li>并查集本身不适合回答复杂路径信息，但判断联通很强。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>find 写成递归时别忘了路径压缩。</li><li>编号从 0 还是从 1 要统一。</li><li>MST 的图通常是无向图。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>547</span> <strong>Number of Provinces</strong> <span class='level'>M</span> <span class='focus'>并查集 / DFS 都可</span></li>
+<li><span class='problem-id'>684</span> <strong>Redundant Connection</strong> <span class='level'>M</span> <span class='focus'>成环检测</span></li>
+<li><span class='problem-id'>721</span> <strong>Accounts Merge</strong> <span class='level'>M</span> <span class='focus'>合并集合</span></li>
+<li><span class='problem-id'>1584</span> <strong>Min Cost to Connect All Points</strong> <span class='level'>M</span> <span class='focus'>Kruskal / Prim</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>class DSU:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.size = [1] * n
+
+    def find(self, x):
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])
+        return self.parent[x]
+
+    def union(self, a, b):
+        ra, rb = self.find(a), self.find(b)
+        if ra == rb:
+            return False
+        if self.size[ra] &lt; self.size[rb]:
+            ra, rb = rb, ra
+        self.parent[rb] = ra
+        self.size[ra] += self.size[rb]
+        return True</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>struct DSU {
+    vector&lt;int&gt; p, sz;
+    DSU(int n) : p(n), sz(n, 1) {
+        iota(p.begin(), p.end(), 0);
+    }
+    int find(int x) {
+        if (p[x] != x) p[x] = find(p[x]);
+        return p[x];
+    }
+    bool unite(int a, int b) {
+        a = find(a), b = find(b);
+        if (a == b) return false;
+        if (sz[a] &lt; sz[b]) swap(a, b);
+        p[b] = a;
+        sz[a] += sz[b];
+        return true;
+    }
+};</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="shortest-path" data-priority="P1" data-search="最短路：dijkstra、0-1 bfs、bellman-ford、floyd 图上最短路是经典高频追问点，尤其是 dijkstra 和无权 bfs 的区别必须清楚。 最短路 dijkstra bellman-ford floyd 0-1 bfs 边有权值，需要从起点到终点最小代价。 无权图求最少步数，优先 bfs。 边权只有 0/1，可考虑 0-1 bfs。 743 network delay time dijkstra 基础 787 cheapest flights within k stops bellman-ford / 分层最短路 1091 shortest path in binary matrix 无权 bfs 1631 path with minimum effort 最短路 / 并查集 / 二分">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P1</span>
+      <h3>最短路：Dijkstra、0-1 BFS、Bellman-Ford、Floyd</h3>
+    </div>
+    <p>图上最短路是经典高频追问点，尤其是 Dijkstra 和无权 BFS 的区别必须清楚。</p>
+    <div class="tag-row"><span class='tag'>最短路</span><span class='tag'>Dijkstra</span><span class='tag'>Bellman-Ford</span><span class='tag'>Floyd</span><span class='tag'>0-1 BFS</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>边有权值，需要从起点到终点最小代价。</li><li>无权图求最少步数，优先 BFS。</li><li>边权只有 0/1，可考虑 0-1 BFS。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>Dijkstra 适合非负边权。</li><li>Bellman-Ford 能处理负权边，还能检测负环，但更慢。</li><li>Floyd 适合点少、需要全源最短路。</li><li>0-1 BFS 用 deque，把 0 权边放队首，1 权边放队尾。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>Dijkstra 不能直接处理负权边。</li><li>堆优化 Dijkstra 弹出的状态可能是旧状态，要跳过。</li><li>图存成邻接表更自然：`g[u] = [(v, w), ...]`。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>743</span> <strong>Network Delay Time</strong> <span class='level'>M</span> <span class='focus'>Dijkstra 基础</span></li>
+<li><span class='problem-id'>787</span> <strong>Cheapest Flights Within K Stops</strong> <span class='level'>M</span> <span class='focus'>Bellman-Ford / 分层最短路</span></li>
+<li><span class='problem-id'>1091</span> <strong>Shortest Path in Binary Matrix</strong> <span class='level'>M</span> <span class='focus'>无权 BFS</span></li>
+<li><span class='problem-id'>1631</span> <strong>Path With Minimum Effort</strong> <span class='level'>M</span> <span class='focus'>最短路 / 并查集 / 二分</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>import heapq
+
+def dijkstra(n, graph, start):
+    dist = [float(&quot;inf&quot;)] * n
+    dist[start] = 0
+    heap = [(0, start)]
+    while heap:
+        d, u = heapq.heappop(heap)
+        if d != dist[u]:
+            continue
+        for v, w in graph[u]:
+            nd = d + w
+            if nd &lt; dist[v]:
+                dist[v] = nd
+                heapq.heappush(heap, (nd, v))
+    return dist</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>vector&lt;long long&gt; dijkstra(int n, vector&lt;vector&lt;pair&lt;int, int&gt;&gt;&gt;&amp; g, int start) {
+    const long long INF = 4e18;
+    vector&lt;long long&gt; dist(n, INF);
+    priority_queue&lt;pair&lt;long long, int&gt;, vector&lt;pair&lt;long long, int&gt;&gt;, greater&lt;pair&lt;long long, int&gt;&gt;&gt; pq;
+    dist[start] = 0;
+    pq.push({0, start});
+    while (!pq.empty()) {
+        auto [d, u] = pq.top();
+        pq.pop();
+        if (d != dist[u]) continue;
+        for (auto [v, w] : g[u]) {
+            if (dist[v] &gt; d + w) {
+                dist[v] = d + w;
+                pq.push({dist[v], v});
+            }
+        }
+    }
+    return dist;
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="tree-advanced" data-priority="P2" data-search="树上算法：lca、直径、二叉提升与树形 dp 如果面试官开始追问树的更深层技巧，这一块就是加分区。 lca 树直径 binary lifting 树形dp reroot 多次询问两个节点的公共祖先。 树上最长路径、子树信息、换根统计。 节点间路径相关的高级问题。 543 diameter of binary tree 树直径 / 树形 dp 1483 kth ancestor of a tree node 二叉提升 337 house robber iii 树形 dp 1245 tree diameter 两次 bfs / dfs">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P2</span>
+      <h3>树上算法：LCA、直径、二叉提升与树形 DP</h3>
+    </div>
+    <p>如果面试官开始追问树的更深层技巧，这一块就是加分区。</p>
+    <div class="tag-row"><span class='tag'>LCA</span><span class='tag'>树直径</span><span class='tag'>binary lifting</span><span class='tag'>树形DP</span><span class='tag'>reroot</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>多次询问两个节点的公共祖先。</li><li>树上最长路径、子树信息、换根统计。</li><li>节点间路径相关的高级问题。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>LCA 可用二叉提升，预处理 O(n log n)，查询 O(log n)。</li><li>树直径可以两次 DFS / BFS，也可以树形 DP。</li><li>树形 DP 核心是定义每个节点向父亲返回什么。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>树也是图，建边通常是双向的，但 DFS 要传父节点避免回头。</li><li>LCA 预处理深度和祖先表时边界很多。</li><li>树形 DP 要区分局部返回值和全局答案。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>543</span> <strong>Diameter of Binary Tree</strong> <span class='level'>E</span> <span class='focus'>树直径 / 树形 DP</span></li>
+<li><span class='problem-id'>1483</span> <strong>Kth Ancestor of a Tree Node</strong> <span class='level'>H</span> <span class='focus'>二叉提升</span></li>
+<li><span class='problem-id'>337</span> <strong>House Robber III</strong> <span class='level'>M</span> <span class='focus'>树形 DP</span></li>
+<li><span class='problem-id'>1245</span> <strong>Tree Diameter</strong> <span class='level'>M</span> <span class='focus'>两次 BFS / DFS</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>def tree_diameter(graph):
+    def bfs(start):
+        from collections import deque
+        q = deque([start])
+        dist = {start: 0}
+        last = start
+        while q:
+            u = q.popleft()
+            last = u
+            for v in graph[u]:
+                if v not in dist:
+                    dist[v] = dist[u] + 1
+                    q.append(v)
+        return last, dist[last]
+
+    a, _ = bfs(0)
+    _, diameter = bfs(a)
+    return diameter</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>vector&lt;vector&lt;int&gt;&gt; up;
+vector&lt;int&gt; depth;
+
+void dfs(int u, int p, const vector&lt;vector&lt;int&gt;&gt;&amp; g) {
+    up[0][u] = p;
+    for (int k = 1; k &lt; (int)up.size(); ++k) {
+        up[k][u] = up[k - 1][u] == -1 ? -1 : up[k - 1][up[k - 1][u]];
+    }
+    for (int v : g[u]) {
+        if (v == p) continue;
+        depth[v] = depth[u] + 1;
+        dfs(v, u, g);
+    }
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="dp-basic" data-priority="P0" data-search="动态规划入门：线性 dp 与网格 dp dp 是面试必考大项。最重要的是能把问题拆成状态、转移和初始化。 dp 动态规划 线性dp 网格dp 状态转移 最优值、方案数、可行性，且存在重叠子问题。 当前答案依赖前面若干状态。 暴力搜索能写，但会重复计算。 70 climbing stairs 最基础线性 dp 198 house robber 打家劫舍模板 62 unique paths 网格 dp 746 min cost climbing stairs 状态压缩">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P0</span>
+      <h3>动态规划入门：线性 DP 与网格 DP</h3>
+    </div>
+    <p>DP 是面试必考大项。最重要的是能把问题拆成状态、转移和初始化。</p>
+    <div class="tag-row"><span class='tag'>DP</span><span class='tag'>动态规划</span><span class='tag'>线性DP</span><span class='tag'>网格DP</span><span class='tag'>状态转移</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>最优值、方案数、可行性，且存在重叠子问题。</li><li>当前答案依赖前面若干状态。</li><li>暴力搜索能写，但会重复计算。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>先定义 `dp[i]` / `dp[i][j]` 的含义，再写转移。</li><li>初始条件、遍历顺序、状态压缩都很关键。</li><li>记忆化搜索和自底向上 DP 本质一致。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>状态定义模糊，转移就会全错。</li><li>遍历顺序必须和依赖关系一致。</li><li>很多题可以压缩空间，但先写对比写省更重要。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>70</span> <strong>Climbing Stairs</strong> <span class='level'>E</span> <span class='focus'>最基础线性 DP</span></li>
+<li><span class='problem-id'>198</span> <strong>House Robber</strong> <span class='level'>M</span> <span class='focus'>打家劫舍模板</span></li>
+<li><span class='problem-id'>62</span> <strong>Unique Paths</strong> <span class='level'>M</span> <span class='focus'>网格 DP</span></li>
+<li><span class='problem-id'>746</span> <strong>Min Cost Climbing Stairs</strong> <span class='level'>E</span> <span class='focus'>状态压缩</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>def climb_stairs(n):
+    if n &lt;= 2:
+        return n
+    a, b = 1, 2
+    for _ in range(3, n + 1):
+        a, b = b, a + b
+    return b
+
+def unique_paths(m, n):
+    dp = [1] * n
+    for _ in range(1, m):
+        for j in range(1, n):
+            dp[j] += dp[j - 1]
+    return dp[-1]</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>int climbStairs(int n) {
+    if (n &lt;= 2) return n;
+    int a = 1, b = 2;
+    for (int i = 3; i &lt;= n; ++i) {
+        int c = a + b;
+        a = b;
+        b = c;
+    }
+    return b;
+}
+
+int uniquePaths(int m, int n) {
+    vector&lt;int&gt; dp(n, 1);
+    for (int i = 1; i &lt; m; ++i) {
+        for (int j = 1; j &lt; n; ++j) {
+            dp[j] += dp[j - 1];
+        }
+    }
+    return dp.back();
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="dp-advanced" data-priority="P1" data-search="背包、lis、字符串 dp、区间 dp 与数位 dp 这部分是中高级 dp 的核心集合，常常决定你能不能过 harder 的面试题。 背包 lis lcs 区间dp digit dp 状态压缩 选或不选、容量限制、方案数统计，优先想背包。 最长递增子序列、编辑距离、最长公共子序列是序列 / 字符串 dp。 括号、回文、戳气球等常见区间 dp。 按位枚举数字并带限制，通常是数位 dp。 322 coin change 完全背包 / 最短路思维 416 partition equal subset sum 0/1 背包 300 longest increasing subsequence lis 1143 longest common subsequence 字符串 dp 72 edit distance 经典编辑距离 312 burst balloons 区间 dp 233 number of digit one 数位 dp">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P1</span>
+      <h3>背包、LIS、字符串 DP、区间 DP 与数位 DP</h3>
+    </div>
+    <p>这部分是中高级 DP 的核心集合，常常决定你能不能过 harder 的面试题。</p>
+    <div class="tag-row"><span class='tag'>背包</span><span class='tag'>LIS</span><span class='tag'>LCS</span><span class='tag'>区间DP</span><span class='tag'>digit DP</span><span class='tag'>状态压缩</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>选或不选、容量限制、方案数统计，优先想背包。</li><li>最长递增子序列、编辑距离、最长公共子序列是序列 / 字符串 DP。</li><li>括号、回文、戳气球等常见区间 DP。</li><li>按位枚举数字并带限制，通常是数位 DP。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>0/1 背包倒序遍历，完全背包正序遍历。</li><li>LIS 可用 O(n log n) 贪心 + 二分优化。</li><li>LCS / 编辑距离是双串 DP 的基础模板。</li><li>区间 DP 常按区间长度递增枚举。</li><li>数位 DP 关键是 `pos / tight / started / mask` 这类状态。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>背包题最容易把正序和倒序写反。</li><li>LIS 的二分优化模板要会解释 `tails` 数组含义。</li><li>区间 DP 的循环顺序错误会直接导致未定义状态。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>322</span> <strong>Coin Change</strong> <span class='level'>M</span> <span class='focus'>完全背包 / 最短路思维</span></li>
+<li><span class='problem-id'>416</span> <strong>Partition Equal Subset Sum</strong> <span class='level'>M</span> <span class='focus'>0/1 背包</span></li>
+<li><span class='problem-id'>300</span> <strong>Longest Increasing Subsequence</strong> <span class='level'>M</span> <span class='focus'>LIS</span></li>
+<li><span class='problem-id'>1143</span> <strong>Longest Common Subsequence</strong> <span class='level'>M</span> <span class='focus'>字符串 DP</span></li>
+<li><span class='problem-id'>72</span> <strong>Edit Distance</strong> <span class='level'>H</span> <span class='focus'>经典编辑距离</span></li>
+<li><span class='problem-id'>312</span> <strong>Burst Balloons</strong> <span class='level'>H</span> <span class='focus'>区间 DP</span></li>
+<li><span class='problem-id'>233</span> <strong>Number of Digit One</strong> <span class='level'>H</span> <span class='focus'>数位 DP</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>from bisect import bisect_left
+
+def lis(nums):
+    tails = []
+    for x in nums:
+        i = bisect_left(tails, x)
+        if i == len(tails):
+            tails.append(x)
+        else:
+            tails[i] = x
+    return len(tails)
+
+def zero_one_knapsack(nums, target):
+    dp = [False] * (target + 1)
+    dp[0] = True
+    for x in nums:
+        for j in range(target, x - 1, -1):
+            dp[j] = dp[j] or dp[j - x]
+    return dp[target]</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>int lengthOfLIS(vector&lt;int&gt;&amp; nums) {
+    vector&lt;int&gt; tails;
+    for (int x : nums) {
+        auto it = lower_bound(tails.begin(), tails.end(), x);
+        if (it == tails.end()) tails.push_back(x);
+        else *it = x;
+    }
+    return tails.size();
+}
+
+bool zeroOneKnapsack(vector&lt;int&gt;&amp; nums, int target) {
+    vector&lt;int&gt; dp(target + 1, 0);
+    dp[0] = 1;
+    for (int x : nums) {
+        for (int j = target; j &gt;= x; --j) {
+            dp[j] = dp[j] || dp[j - x];
+        }
+    }
+    return dp[target];
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="fenwick-segtree" data-priority="P2" data-search="fenwick 树、线段树与懒标记 面试里不一定必问，但一旦问到就是非常强的区分项。 树状数组 fenwick 线段树 segment tree lazy propagation 频繁单点修改 + 前缀 / 区间查询。 区间修改 + 区间查询。 需要比前缀和更动态的数据结构。 307 range sum query - mutable 树状数组 / 线段树 315 count of smaller numbers after self 离散化 + 树状数组 327 count of range sum 前缀和 + 树状结构 729 my calendar i 有序集合 / 线段树思维">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P2</span>
+      <h3>Fenwick 树、线段树与懒标记</h3>
+    </div>
+    <p>面试里不一定必问，但一旦问到就是非常强的区分项。</p>
+    <div class="tag-row"><span class='tag'>树状数组</span><span class='tag'>Fenwick</span><span class='tag'>线段树</span><span class='tag'>Segment Tree</span><span class='tag'>Lazy Propagation</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>频繁单点修改 + 前缀 / 区间查询。</li><li>区间修改 + 区间查询。</li><li>需要比前缀和更动态的数据结构。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>Fenwick 树适合前缀和、单点更新，代码短、好写。</li><li>线段树更通用，可维护区间最值、区间和、懒标记。</li><li>很多面试里只要求你说思路或写 Fenwick 树。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>树状数组通常使用 1-based index。</li><li>线段树区间边界和 mid 分裂最容易出错。</li><li>懒标记别忘了 pushdown / pushup。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>307</span> <strong>Range Sum Query - Mutable</strong> <span class='level'>M</span> <span class='focus'>树状数组 / 线段树</span></li>
+<li><span class='problem-id'>315</span> <strong>Count of Smaller Numbers After Self</strong> <span class='level'>H</span> <span class='focus'>离散化 + 树状数组</span></li>
+<li><span class='problem-id'>327</span> <strong>Count of Range Sum</strong> <span class='level'>H</span> <span class='focus'>前缀和 + 树状结构</span></li>
+<li><span class='problem-id'>729</span> <strong>My Calendar I</strong> <span class='level'>M</span> <span class='focus'>有序集合 / 线段树思维</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>class Fenwick:
+    def __init__(self, n):
+        self.n = n
+        self.bit = [0] * (n + 1)
+
+    def add(self, i, delta):
+        while i &lt;= self.n:
+            self.bit[i] += delta
+            i += i &amp; -i
+
+    def query(self, i):
+        s = 0
+        while i &gt; 0:
+            s += self.bit[i]
+            i -= i &amp; -i
+        return s
+
+    def range_sum(self, l, r):
+        return self.query(r) - self.query(l - 1)</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>struct Fenwick {
+    int n;
+    vector&lt;long long&gt; bit;
+    Fenwick(int n) : n(n), bit(n + 1, 0) {}
+    void add(int i, long long delta) {
+        for (; i &lt;= n; i += i &amp; -i) bit[i] += delta;
+    }
+    long long query(int i) {
+        long long s = 0;
+        for (; i &gt; 0; i -= i &amp; -i) s += bit[i];
+        return s;
+    }
+    long long rangeSum(int l, int r) {
+        return query(r) - query(l - 1);
+    }
+};</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="string-algorithms" data-priority="P2" data-search="字符串算法：kmp、z、滚动哈希与 manacher 不是每轮都考，但如果你会，很多字符串 hard 题会立刻降维。 kmp z algorithm rolling hash manacher 字符串匹配 模式串匹配、重复子串、最长回文、最长重复子串。 暴力比较所有子串明显太慢。 题目围绕前后缀、border、重复结构展开。 28 find the index of the first occurrence in a string kmp 入门 459 repeated substring pattern 前后缀性质 214 shortest palindrome kmp / 哈希 1044 longest duplicate substring 二分 + 哈希 5 longest palindromic substring 中心扩展 / manacher">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P2</span>
+      <h3>字符串算法：KMP、Z、滚动哈希与 Manacher</h3>
+    </div>
+    <p>不是每轮都考，但如果你会，很多字符串 hard 题会立刻降维。</p>
+    <div class="tag-row"><span class='tag'>KMP</span><span class='tag'>Z algorithm</span><span class='tag'>rolling hash</span><span class='tag'>Manacher</span><span class='tag'>字符串匹配</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>模式串匹配、重复子串、最长回文、最长重复子串。</li><li>暴力比较所有子串明显太慢。</li><li>题目围绕前后缀、border、重复结构展开。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>KMP 核心是 `next / lps` 数组，避免匹配失败后回退主串。</li><li>Z 算法也很适合处理前缀匹配。</li><li>滚动哈希适合子串去重、二分答案。</li><li>Manacher 是线性时间最长回文子串算法，面试知道思路即可。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>KMP 最容易错的是 `lps` 的构造。</li><li>滚动哈希要小心冲突，可双哈希降低风险。</li><li>面试如果时间不够，先给出更易写的 O(n^2) 再优化也可以。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>28</span> <strong>Find the Index of the First Occurrence in a String</strong> <span class='level'>E</span> <span class='focus'>KMP 入门</span></li>
+<li><span class='problem-id'>459</span> <strong>Repeated Substring Pattern</strong> <span class='level'>E</span> <span class='focus'>前后缀性质</span></li>
+<li><span class='problem-id'>214</span> <strong>Shortest Palindrome</strong> <span class='level'>H</span> <span class='focus'>KMP / 哈希</span></li>
+<li><span class='problem-id'>1044</span> <strong>Longest Duplicate Substring</strong> <span class='level'>H</span> <span class='focus'>二分 + 哈希</span></li>
+<li><span class='problem-id'>5</span> <strong>Longest Palindromic Substring</strong> <span class='level'>M</span> <span class='focus'>中心扩展 / Manacher</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>def build_lps(pattern):
+    lps = [0] * len(pattern)
+    j = 0
+    for i in range(1, len(pattern)):
+        while j &gt; 0 and pattern[i] != pattern[j]:
+            j = lps[j - 1]
+        if pattern[i] == pattern[j]:
+            j += 1
+        lps[i] = j
+    return lps
+
+def kmp_search(text, pattern):
+    lps = build_lps(pattern)
+    j = 0
+    for i, ch in enumerate(text):
+        while j &gt; 0 and ch != pattern[j]:
+            j = lps[j - 1]
+        if ch == pattern[j]:
+            j += 1
+        if j == len(pattern):
+            return i - j + 1
+    return -1</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>vector&lt;int&gt; buildLps(const string&amp; p) {
+    vector&lt;int&gt; lps(p.size(), 0);
+    for (int i = 1, j = 0; i &lt; (int)p.size(); ++i) {
+        while (j &gt; 0 &amp;&amp; p[i] != p[j]) j = lps[j - 1];
+        if (p[i] == p[j]) ++j;
+        lps[i] = j;
+    }
+    return lps;
+}
+
+int kmpSearch(const string&amp; s, const string&amp; p) {
+    auto lps = buildLps(p);
+    for (int i = 0, j = 0; i &lt; (int)s.size(); ++i) {
+        while (j &gt; 0 &amp;&amp; s[i] != p[j]) j = lps[j - 1];
+        if (s[i] == p[j]) ++j;
+        if (j == (int)p.size()) return i - j + 1;
+    }
+    return -1;
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="bit-math" data-priority="P1" data-search="位运算、组合枚举与数学基础 位运算和基础数论是高性价比知识点，很多题会突然因为它而大幅简化。 bitmask 位运算 快速幂 gcd 质数 组合数 状态可以用是否选择来表示。 要求高效处理奇偶、bit 个数、异或、子集枚举。 题目有大指数、取模、质数、最大公约数。 136 single number 异或 191 number of 1 bits bit 技巧 338 counting bits 位 dp 50 pow(x, n) 快速幂 204 count primes 埃氏筛">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P1</span>
+      <h3>位运算、组合枚举与数学基础</h3>
+    </div>
+    <p>位运算和基础数论是高性价比知识点，很多题会突然因为它而大幅简化。</p>
+    <div class="tag-row"><span class='tag'>bitmask</span><span class='tag'>位运算</span><span class='tag'>快速幂</span><span class='tag'>gcd</span><span class='tag'>质数</span><span class='tag'>组合数</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>状态可以用是否选择来表示。</li><li>要求高效处理奇偶、bit 个数、异或、子集枚举。</li><li>题目有大指数、取模、质数、最大公约数。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>lowbit: `x &amp; -x`；枚举子集：`sub = (sub - 1) &amp; mask`。</li><li>快速幂是模运算必备。</li><li>gcd / lcm / 筛法是常用数学工具。</li><li>很多回溯题也能转成 bitmask DP。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>注意位运算优先级，括号别省。</li><li>取模乘法要注意溢出。</li><li>C++ 左移位数别超过类型宽度。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>136</span> <strong>Single Number</strong> <span class='level'>E</span> <span class='focus'>异或</span></li>
+<li><span class='problem-id'>191</span> <strong>Number of 1 Bits</strong> <span class='level'>E</span> <span class='focus'>bit 技巧</span></li>
+<li><span class='problem-id'>338</span> <strong>Counting Bits</strong> <span class='level'>E</span> <span class='focus'>位 DP</span></li>
+<li><span class='problem-id'>50</span> <strong>Pow(x, n)</strong> <span class='level'>M</span> <span class='focus'>快速幂</span></li>
+<li><span class='problem-id'>204</span> <strong>Count Primes</strong> <span class='level'>M</span> <span class='focus'>埃氏筛</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>def fast_pow(a, n, mod):
+    ans = 1
+    a %= mod
+    while n:
+        if n &amp; 1:
+            ans = ans * a % mod
+        a = a * a % mod
+        n &gt;&gt;= 1
+    return ans
+
+def count_bits(n):
+    dp = [0] * (n + 1)
+    for i in range(1, n + 1):
+        dp[i] = dp[i &gt;&gt; 1] + (i &amp; 1)
+    return dp</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>long long fastPow(long long a, long long n, long long mod) {
+    long long ans = 1 % mod;
+    a %= mod;
+    while (n) {
+        if (n &amp; 1) ans = ans * a % mod;
+        a = a * a % mod;
+        n &gt;&gt;= 1;
+    }
+    return ans;
+}
+
+vector&lt;int&gt; countBits(int n) {
+    vector&lt;int&gt; dp(n + 1, 0);
+    for (int i = 1; i &lt;= n; ++i) {
+        dp[i] = dp[i &gt;&gt; 1] + (i &amp; 1);
+    }
+    return dp;
+}</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+<details class="topic-card" id="design-ds" data-priority="P1" data-search="设计题数据结构：lru、lfu、min stack、randomizedset 大厂非常爱问“设计一个支持若干操作且复杂度满足要求的数据结构”。 设计题 lru lfu randomizedset o(1) 题目明确要求多种操作都是 o(1) 或 o(log n)。 需要维护最近最少使用、出现频次、随机访问。 需要把多个基础结构组合起来。 146 lru cache 哈希 + 双向链表 380 insert delete getrandom o(1) 数组 + 哈希 460 lfu cache 多层链表 / 哈希 155 min stack 辅助结构设计">
+  <summary>
+    <div class="summary-main">
+      <span class="badge">P1</span>
+      <h3>设计题数据结构：LRU、LFU、Min Stack、RandomizedSet</h3>
+    </div>
+    <p>大厂非常爱问“设计一个支持若干操作且复杂度满足要求的数据结构”。</p>
+    <div class="tag-row"><span class='tag'>设计题</span><span class='tag'>LRU</span><span class='tag'>LFU</span><span class='tag'>RandomizedSet</span><span class='tag'>O(1)</span></div>
+  </summary>
+  <div class="card-content">
+    <div class="info-grid">
+      <section>
+        <h4>识别信号</h4>
+        <ul><li>题目明确要求多种操作都是 O(1) 或 O(log n)。</li><li>需要维护最近最少使用、出现频次、随机访问。</li><li>需要把多个基础结构组合起来。</li></ul>
+      </section>
+      <section>
+        <h4>核心要点</h4>
+        <ul><li>LRU = 哈希表 + 双向链表。</li><li>RandomizedSet = 数组 + 哈希表记录下标。</li><li>LFU 比 LRU 更复杂，常用 `freq -&gt; 双向链表` 分层维护。</li></ul>
+      </section>
+      <section>
+        <h4>常见坑</h4>
+        <ul><li>设计题最容易漏边界：容量为 0、重复插入、删除尾节点。</li><li>别只会背代码，要会解释为什么复杂度成立。</li><li>双向链表搭配 dummy head/tail 会稳很多。</li></ul>
+      </section>
+      <section>
+        <h4>例题</h4>
+        <ul class="problem-list"><li><span class='problem-id'>146</span> <strong>LRU Cache</strong> <span class='level'>M</span> <span class='focus'>哈希 + 双向链表</span></li>
+<li><span class='problem-id'>380</span> <strong>Insert Delete GetRandom O(1)</strong> <span class='level'>M</span> <span class='focus'>数组 + 哈希</span></li>
+<li><span class='problem-id'>460</span> <strong>LFU Cache</strong> <span class='level'>H</span> <span class='focus'>多层链表 / 哈希</span></li>
+<li><span class='problem-id'>155</span> <strong>Min Stack</strong> <span class='level'>M</span> <span class='focus'>辅助结构设计</span></li></ul>
+      </section>
+    </div>
+    <div class="code-grid">
+      <div class='code-col'><h4>Python</h4><pre><code>class Node:
+    def __init__(self, key=0, val=0):
+        self.key = key
+        self.val = val
+        self.prev = None
+        self.next = None
+
+class LRUCache:
+    def __init__(self, capacity):
+        self.cap = capacity
+        self.mp = {}
+        self.head = Node()
+        self.tail = Node()
+        self.head.next = self.tail
+        self.tail.prev = self.head
+
+    def _remove(self, node):
+        node.prev.next = node.next
+        node.next.prev = node.prev
+
+    def _push_front(self, node):
+        node.next = self.head.next
+        node.prev = self.head
+        self.head.next.prev = node
+        self.head.next = node
+
+    def get(self, key):
+        if key not in self.mp:
+            return -1
+        node = self.mp[key]
+        self._remove(node)
+        self._push_front(node)
+        return node.val
+
+    def put(self, key, value):
+        if key in self.mp:
+            node = self.mp[key]
+            node.val = value
+            self._remove(node)
+            self._push_front(node)
+            return
+        node = Node(key, value)
+        self.mp[key] = node
+        self._push_front(node)
+        if len(self.mp) &gt; self.cap:
+            victim = self.tail.prev
+            self._remove(victim)
+            del self.mp[victim.key]</code></pre></div>
+      <div class='code-col'><h4>C++ / STL</h4><pre><code>class LRUCache {
+    int cap;
+    list&lt;pair&lt;int, int&gt;&gt; dll;
+    unordered_map&lt;int, list&lt;pair&lt;int, int&gt;&gt;::iterator&gt; pos;
+public:
+    LRUCache(int capacity) : cap(capacity) {}
+
+    int get(int key) {
+        if (!pos.count(key)) return -1;
+        auto it = pos[key];
+        int value = it-&gt;second;
+        dll.splice(dll.begin(), dll, it);
+        return value;
+    }
+
+    void put(int key, int value) {
+        if (pos.count(key)) {
+            auto it = pos[key];
+            it-&gt;second = value;
+            dll.splice(dll.begin(), dll, it);
+            return;
+        }
+        dll.push_front({key, value});
+        pos[key] = dll.begin();
+        if ((int)dll.size() &gt; cap) {
+            auto last = dll.back();
+            pos.erase(last.first);
+            dll.pop_back();
+        }
+    }
+};</code></pre></div>
+    </div>
+  </div>
+</details>
+
+
+        <section class="panel">
+          <h2>低频但可能加分的主题</h2>
+          <ul class="bonus-list"><li>强连通分量（Kosaraju / Tarjan）：少数图论面试会追问。</li><li>桥与割点：偏图论进阶，面试偶尔加分。</li><li>最大流 / 最小割：通用软件岗相对低频，但图算法岗可能考。</li><li>Treap / 跳表 / B 树：系统、数据库、存储相关岗位更值得补。</li><li>计算几何：通用互联网面试低频，可放最后。</li></ul>
+        </section>
+
+        <section class="panel">
+          <h2>参考资源</h2>
+          <ul class="source-list"><li><a href='https://leetcode.com/studyplan/top-interview-150/' target='_blank' rel='noreferrer'>LeetCode Top Interview 150</a><span>确认大厂面试高频题型覆盖范围与题目风格。</span></li>
+<li><a href='https://leetcode.com/studyplan/leetcode-75/' target='_blank' rel='noreferrer'>LeetCode 75</a><span>补充数组、图、堆、DP 等常见中频模式。</span></li>
+<li><a href='https://leetcode.com/studyplan/data-structure-and-algorithm/' target='_blank' rel='noreferrer'>LeetCode Interview Crash Course: Data Structures and Algorithms</a><span>对齐“面试导向”的算法主题清单。</span></li>
+<li><a href='https://oi-wiki.org/' target='_blank' rel='noreferrer'>OI Wiki</a><span>补全竞赛/面试都常见的数据结构与算法知识图谱。</span></li>
+<li><a href='https://cp-algorithms.com/' target='_blank' rel='noreferrer'>cp-algorithms</a><span>校对图论、数据结构、字符串算法、DP 进阶主题。</span></li>
+<li><a href='https://docs.python.org/3/library/heapq.html' target='_blank' rel='noreferrer'>Python docs - heapq</a><span>核对 Python 堆的语义与常用接口。</span></li>
+<li><a href='https://docs.python.org/3/library/collections.html' target='_blank' rel='noreferrer'>Python docs - collections</a><span>核对 deque / Counter 等常用容器。</span></li>
+<li><a href='https://en.cppreference.com/w/cpp/container/vector' target='_blank' rel='noreferrer'>cppreference - std::vector</a><span>核对 C++ vector 的定位和用法。</span></li>
+<li><a href='https://en.cppreference.com/w/cpp/container/map' target='_blank' rel='noreferrer'>cppreference - std::map</a><span>核对有序映射的复杂度，并注明常见实现为红黑树。</span></li>
+<li><a href='https://en.cppreference.com/w/cpp/container/priority_queue' target='_blank' rel='noreferrer'>cppreference - std::priority_queue</a><span>核对 C++ 堆接口与默认行为。</span></li></ul>
+          <p class="footer-note">资料结构参考了 LeetCode 官方题单、OI Wiki、cp-algorithms 和语言官方文档，再按面试复习视角重新整理与压缩。</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const cards = [...document.querySelectorAll('.topic-card')];
+    const searchInput = document.getElementById('search');
+    const buttons = [...document.querySelectorAll('[data-filter]')];
+    const openAll = document.getElementById('open-all');
+    const closeAll = document.getElementById('close-all');
+    let currentFilter = 'ALL';
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      cards.forEach((card) => {
+        const matchesText = !query || card.dataset.search.includes(query);
+        const matchesPriority = currentFilter === 'ALL' || card.dataset.priority === currentFilter;
+        card.style.display = matchesText && matchesPriority ? '' : 'none';
+      });
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        currentFilter = button.dataset.filter;
+        buttons.forEach((btn) => btn.classList.toggle('active', btn === button));
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+    openAll.addEventListener('click', () => cards.forEach((card) => card.open = true));
+    closeAll.addEventListener('click', () => cards.forEach((card) => card.open = false));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === '/' && document.activeElement !== searchInput) {
+        event.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    applyFilters();
+  </script>
+</body>
+</html>
